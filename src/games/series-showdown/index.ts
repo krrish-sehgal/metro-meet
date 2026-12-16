@@ -5,7 +5,7 @@ import View from './View';
 const game: GameDef<SeriesState, SeriesAction> = {
   id: 'series-showdown',
   name: 'Series showdown',
-  blurb: 'TV trivia. Both answer, the faster right answer scores more.',
+  blurb: 'TV and Marvel trivia. Both answer, then see who got it.',
   lengths: [2, 5],
   init,
   reduce,

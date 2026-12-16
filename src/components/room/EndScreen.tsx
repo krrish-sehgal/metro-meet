@@ -23,7 +23,7 @@ export function EndScreen({
 }) {
   const game = room.gameId ? gameById(room.gameId) : undefined;
   const summary = game?.summary?.(room.gameState);
-  const title = room.endReason === 'time' ? "Time's up" : room.endReason === 'left' ? 'Game ended' : 'Game over';
+  const title = room.endReason === 'left' ? 'Game ended' : 'Game over';
   return (
     <>
       <div className={r.endGrid}>

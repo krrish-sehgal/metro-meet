@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
+import { getStation } from '@/lib/prefs';
 import { getSupabase } from '@/lib/supabase';
 import { getVisitorId } from '@/lib/visitor';
 import { track } from '@/lib/analytics';
@@ -32,7 +33,7 @@ export function MeetUp({ code, lineId, initialStation, initialDir }: Props) {
   const [vid, setVid] = useState('');
   const [me, setMe] = useState<Share>({ vid: '', dir: initialDir, station: initialStation });
   const [other, setOther] = useState<Share | null>(null);
-  const [station, setStation] = useState<number | ''>(initialStation ?? '');
+  const [station, setStation] = useState<number | ''>(initialStation ?? getStation() ?? '');
   const [platform, setPlatform] = useState('');
   const chRef = useRef<RealtimeChannel | null>(null);
   const meRef = useRef(me);
@@ -171,6 +172,7 @@ export function MeetUp({ code, lineId, initialStation, initialDir }: Props) {
         You: {line.stations[a]}{myPlatform ? `, platform ${myPlatform}` : ''}.
         {' '}Them: {line.stations[b]}{theirPlatform ? `, platform ${theirPlatform}` : ''}.
       </p>
+      <p className={styles.body}>Use the chat to find each other.</p>
       <p className={styles.safety}>{SAFETY_LINE}</p>
     </Card>
   );

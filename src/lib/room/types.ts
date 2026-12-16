@@ -1,13 +1,13 @@
 import type { Length } from '@/games/types';
 
 export type Phase = 'lobby' | 'picking' | 'playing' | 'ended';
-export type EndReason = 'time' | 'over' | 'left';
+export type EndReason = 'over' | 'left';
 
 export interface RoomState {
   phase: Phase;
   gameId: string | null;
   lengthMin: Length | null;
-  /** Host clock, ms epoch. */
+  /** Unused since the timer was removed; always null. */
   endsAt: number | null;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   gameState: any;
@@ -24,10 +24,8 @@ export interface RoomState {
 export type RoomAction =
   | { type: 'ready' }
   | { type: 'pick_game'; gameId: string }
-  | { type: 'pick_length'; lengthMin: Length }
   | { type: 'start'; seed?: number; now?: number }
   | { type: 'game'; action: unknown }
-  | { type: 'tick'; now?: number }
   | { type: 'play_again'; seed?: number; now?: number }
   | { type: 'another' }
   | { type: 'end' };
@@ -35,4 +33,5 @@ export type RoomAction =
 export type RoomMsg =
   | { k: 'snap'; epoch: string; v: number; room: RoomState; hostNow: number }
   | { k: 'act'; action: RoomAction; seat: 'a' | 'b' }
-  | { k: 'sync' };
+  | { k: 'sync' }
+  | { k: 'chat'; id: string; text: string };

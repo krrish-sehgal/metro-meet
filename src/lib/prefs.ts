@@ -25,7 +25,43 @@ export function getLine(): LineId | null {
 }
 export function setLine(id: LineId | null): void {
   write(LINE, id);
+  if (id) write(SKIP, null);
   applyLineTheme(id);
+}
+const SKIP = 'mm_line_skipped';
+const MODE = 'mm_mode';
+const STATION = 'mm_station';
+
+export type PlayModeId = 'host' | 'line' | 'solo';
+
+/** True when the user chose "Skip for now" on the line picker. */
+export function isLineSkipped(): boolean {
+  return typeof window !== 'undefined' && read(SKIP) === '1';
+}
+export function setLineSkipped(yes: boolean): void {
+  write(SKIP, yes ? '1' : null);
+  if (yes) setLine(null);
+}
+export function getMode(): PlayModeId {
+  const v = typeof window === 'undefined' ? null : read(MODE);
+  return v === 'line' || v === 'solo' || v === 'host' ? v : 'host';
+}
+export function setMode(m: PlayModeId): void {
+  write(MODE, m);
+}
+/** Manually chosen station index on the saved line, or null. */
+export function getStation(): number | null {
+  if (typeof window === 'undefined') return null;
+  const raw = read(STATION);
+  if (!raw) return null;
+  const [id, idx] = raw.split(':');
+  const n = Number(idx);
+  if (id !== getLine() || !Number.isInteger(n) || n < 0) return null;
+  return n;
+}
+export function setStation(index: number | null): void {
+  const line = getLine();
+  write(STATION, index === null || !line ? null : `${line}:${index}`);
 }
 export function isAdult(): boolean {
   return typeof window !== 'undefined' && read(ADULT) === '1';

@@ -14,7 +14,8 @@ export type EventName =
   | 'same_line_paired'
   | 'meetup_answer'
   | 'meetup_confirmed'
-  | 'report_sent';
+  | 'report_sent'
+  | 'chat_opened';
 
 type Props = Record<string, string | number | boolean>;
 

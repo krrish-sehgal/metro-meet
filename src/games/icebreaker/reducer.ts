@@ -74,6 +74,6 @@ export function reduceIce(s: IceState, a: IceAction, _seat: Seat): IceState {
 }
 
 export function summaryIce(s: IceState): string {
-  if (s.asked === 0) return 'No cards drawn this time';
+  if (s.asked === 0) return 'No cards drawn';
   return s.asked === 1 ? 'You asked 1 question' : `You asked ${s.asked} questions`;
 }

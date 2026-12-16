@@ -15,8 +15,12 @@ export interface UseRoom {
   peerVids: string[];
   /** `as` only matters in local (one-phone) mode. */
   dispatch(action: RoomAction, as?: Seat): void;
+  /** Always Infinity: there is no timer any more. Kept for compatibility. */
   timeLeftMs: number;
   goLocal(): void;
+  /** Chat over the room transport (remote only). */
+  sendChat(id: string, text: string): void;
+  onChat(cb: (id: string, text: string, fromVid: string) => void): () => void;
   /** True in one-phone mode, including after goLocal(). */
   local: boolean;
 }
@@ -26,7 +30,6 @@ const newSeed = () => (Math.random() * 0xffffffff) >>> 0;
 /** Host stamps seed and clock so the reducer stays pure. */
 function stamp(action: RoomAction): RoomAction {
   if (action.type === 'start' || action.type === 'play_again') return { ...action, seed: newSeed(), now: Date.now() };
-  if (action.type === 'tick') return { ...action, now: Date.now() };
   return action;
 }
 
@@ -39,13 +42,12 @@ export function useRoom(opts: { code: string; seat: Seat; mode: 'remote' | 'loca
   const roomRef = useRef(room);
   const [status, setStatus] = useState<Status>(mode === 'local' ? 'open' : 'connecting');
   const [peerVids, setPeerVids] = useState<string[]>([]);
-  const [now, setNow] = useState(() => Date.now());
+  const chatSubs = useRef(new Set<(id: string, text: string, fromVid: string) => void>());
 
   const transportRef = useRef<Transport | null>(null);
   const epochRef = useRef(Math.random().toString(36).slice(2));
   const versionRef = useRef(0);
   const seenEpochRef = useRef<string | null>(null);
-  const offsetRef = useRef(0); // host clock minus local clock
 
   const commit = useCallback((next: RoomState) => {
     roomRef.current = next;
@@ -103,9 +105,15 @@ export function useRoom(opts: { code: string; seat: Seat; mode: 'remote' | 'loca
       }
     });
 
-    const offMsg = t.onMessage((raw) => {
+    const offMsg = t.onMessage((raw, fromVid) => {
       const msg = raw as RoomMsg;
       if (!msg || typeof msg !== 'object') return;
+      if (msg.k === 'chat') {
+        if (typeof msg.text === 'string' && typeof msg.id === 'string') {
+          chatSubs.current.forEach((cb) => cb(msg.id, msg.text.slice(0, 200), fromVid));
+        }
+        return;
+      }
       if (seat === 'a') {
         if (msg.k === 'act' && (msg.seat === 'a' || msg.seat === 'b')) {
           // The sender is always the guest; never let it act as the host.
@@ -118,7 +126,6 @@ export function useRoom(opts: { code: string; seat: Seat; mode: 'remote' | 'loca
         if (!fresh) return;
         seenEpochRef.current = msg.epoch;
         versionRef.current = msg.v;
-        offsetRef.current = msg.hostNow - Date.now();
         commit(msg.room);
       }
     });
@@ -145,33 +152,22 @@ export function useRoom(opts: { code: string; seat: Seat; mode: 'remote' | 'loca
     [local, seat, applyAuthoritative],
   );
 
-  // Clock tick: drives the countdown and lets the host end the game on time.
-  const playing = room.phase === 'playing';
-  useEffect(() => {
-    if (!playing) return;
-    const id = setInterval(() => setNow(Date.now()), 250);
-    setNow(Date.now());
-    return () => clearInterval(id);
-  }, [playing]);
-
-  const hostClockOffset = local || seat === 'a' ? 0 : offsetRef.current;
-  const timeLeftMs =
-    playing && room.endsAt != null ? Math.max(0, room.endsAt - (now + hostClockOffset)) : 0;
-
-  useEffect(() => {
-    if (playing && room.endsAt != null && timeLeftMs <= 0 && (local || seat === 'a')) {
-      applyAuthoritative({ type: 'tick' }, 'a');
-    }
-  }, [playing, room.endsAt, timeLeftMs, local, seat, applyAuthoritative]);
-
   const goLocal = useCallback(() => {
     if (local) return;
     const cur = roomRef.current;
-    // Re-express the end time in this device's clock; skip the lobby.
-    const endsAt = cur.endsAt != null ? cur.endsAt - (seat === 'a' ? 0 : offsetRef.current) : null;
-    commit({ ...cur, endsAt, phase: cur.phase === 'lobby' ? 'picking' : cur.phase });
+    commit({ ...cur, phase: cur.phase === 'lobby' ? 'picking' : cur.phase });
     setForcedLocal(true);
-  }, [local, seat, commit]);
+  }, [local, commit]);
 
-  return { room, status, peers: peerVids.length, peerVids, dispatch, timeLeftMs, goLocal, local };
+  const sendChat = useCallback((id: string, text: string) => {
+    transportRef.current?.send({ k: 'chat', id, text: text.slice(0, 200) } satisfies RoomMsg);
+  }, []);
+  const onChat = useCallback((cb: (id: string, text: string, fromVid: string) => void) => {
+    chatSubs.current.add(cb);
+    return () => {
+      chatSubs.current.delete(cb);
+    };
+  }, []);
+
+  return { room, status, peers: peerVids.length, peerVids, dispatch, timeLeftMs: Number.POSITIVE_INFINITY, goLocal, local, sendChat, onChat };
 }

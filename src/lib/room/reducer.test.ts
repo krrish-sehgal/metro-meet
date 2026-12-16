@@ -29,23 +29,20 @@ describe('roomReduce', () => {
     expect(initialRoom(true).phase).toBe('picking');
   });
 
-  it('only the host picks, and length must be allowed', () => {
+  it('only the host picks; the first allowed length is used', () => {
     const p = picking();
     expect(roomReduce(p, { type: 'pick_game', gameId: 'counter' }, 'b')).toBe(p);
     const g = roomReduce(p, { type: 'pick_game', gameId: 'counter' }, 'a');
     expect(g.gameId).toBe('counter');
     expect(g.lengthMin).toBe(2);
-    expect(roomReduce(g, { type: 'pick_length', lengthMin: 10 }, 'a')).toBe(g);
-    expect(roomReduce(g, { type: 'pick_length', lengthMin: 5 }, 'a').lengthMin).toBe(5);
     expect(roomReduce(p, { type: 'pick_game', gameId: 'nope' }, 'a')).toBe(p);
   });
 
-  it('start sets endsAt, seeds the game and enters playing', () => {
-    let s = roomReduce(picking(), { type: 'pick_game', gameId: 'counter' }, 'a');
-    s = roomReduce(s, { type: 'pick_length', lengthMin: 5 }, 'a');
+  it('start seeds the game and enters playing without a timer', () => {
+    const s = roomReduce(picking(), { type: 'pick_game', gameId: 'counter' }, 'a');
     const started = roomReduce(s, { type: 'start', seed: 3, now: 1000 }, 'a');
     expect(started.phase).toBe('playing');
-    expect(started.endsAt).toBe(1000 + 5 * 60_000);
+    expect(started.endsAt).toBeNull();
     expect(started.gameState).toEqual({ n: 3 });
     expect(started.startCount).toBe(1);
   });
@@ -72,14 +69,6 @@ describe('roomReduce', () => {
   it('ignores game actions outside playing', () => {
     const p = picking();
     expect(roomReduce(p, { type: 'game', action: { type: 'inc' } }, 'a')).toBe(p);
-  });
-
-  it('tick ends the game when time is up', () => {
-    const s = playing();
-    expect(roomReduce(s, { type: 'tick', now: 1000 }, 'a')).toBe(s);
-    const ended = roomReduce(s, { type: 'tick', now: 2 * 60_000 }, 'a');
-    expect(ended.phase).toBe('ended');
-    expect(ended.endReason).toBe('time');
   });
 
   it('play again restarts the same game; another returns to picking', () => {

@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { BottomBar } from '@/components/BottomBar';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
@@ -10,10 +10,12 @@ import { gameById } from '@/games/registry';
 import type { Seat } from '@/games/types';
 import { track } from '@/lib/analytics';
 import { useRoom } from '@/lib/room/useRoom';
+import { useChat } from '@/lib/room/useChat';
 import type { LineId } from '@/lib/lines';
 import { getLine } from '@/lib/prefs';
 import type { RoomAction } from '@/lib/room/types';
 import { isDemoTransport } from '@/lib/transport';
+import { ChatSheet, ChatToast } from './Chat';
 import { EndScreen } from './EndScreen';
 import { MenuSheet } from './MenuSheet';
 import { Picker } from './Picker';
@@ -35,8 +37,11 @@ export interface RoomScreenProps {
 
 export function RoomScreen({ code, seat, mode, lineId, endExtra, lobby, onLeave }: RoomScreenProps) {
   const router = useRouter();
-  const { room, status, peers, peerVids, dispatch, timeLeftMs, goLocal, local } = useRoom({ code, seat, mode });
+  const { room, status, peers, peerVids, dispatch, goLocal, local, sendChat, onChat } = useRoom({ code, seat, mode });
   const [menu, setMenu] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
+  const chatSrc = useMemo(() => ({ sendChat, onChat }), [sendChat, onChat]);
+  const chat = useChat(chatSrc, !local, chatOpen);
   const [lostLong, setLostLong] = useState(false);
   const [hostMissing, setHostMissing] = useState(false);
 
@@ -151,7 +156,7 @@ export function RoomScreen({ code, seat, mode, lineId, endExtra, lobby, onLeave 
     body = <Picker room={room} canChoose={canChoose} dispatch={roomDispatch} />;
   } else if (room.phase === 'playing') {
     body = (
-      <PlayFrame room={room} seat={effSeat} onePhone={local} timeLeftMs={timeLeftMs} dispatch={gameDispatch} />
+      <PlayFrame room={room} seat={effSeat} onePhone={local} dispatch={gameDispatch} roomDispatch={roomDispatch} />
     );
   } else {
     body = <EndScreen room={room} dispatch={roomDispatch} onDone={leave} extra={endExtra} />;
@@ -161,9 +166,24 @@ export function RoomScreen({ code, seat, mode, lineId, endExtra, lobby, onLeave 
     <Screen
       title={title}
       right={
-        <Button variant="quiet" full={false} onClick={() => setMenu(true)}>
-          Menu
-        </Button>
+        <div className={r.headerActions}>
+          {!local && (
+            <Button
+              variant="quiet"
+              full={false}
+              onClick={() => {
+                setChatOpen(true);
+                track('chat_opened', { room_id: code });
+              }}
+            >
+              Chat
+              {chat.unread && <span className={r.dot} role="img" aria-label="New message" />}
+            </Button>
+          )}
+          <Button variant="quiet" full={false} onClick={() => setMenu(true)}>
+            Menu
+          </Button>
+        </div>
       }
     >
       {lostLong && (
@@ -174,6 +194,31 @@ export function RoomScreen({ code, seat, mode, lineId, endExtra, lobby, onLeave 
         </Card>
       )}
       {body}
+      {!local && (
+        <>
+          <ChatToast
+            text={chatOpen ? null : chat.preview}
+            onOpen={() => {
+              setChatOpen(true);
+              track('chat_opened', { room_id: code });
+            }}
+          />
+          <ChatSheet
+            open={chatOpen}
+            onClose={() => setChatOpen(false)}
+            messages={chat.messages}
+            onSend={chat.send}
+            onReport={
+              peerVids[0]
+                ? () => {
+                    setChatOpen(false);
+                    setMenu(true);
+                  }
+                : undefined
+            }
+          />
+        </>
+      )}
       <MenuSheet
         open={menu}
         onClose={() => setMenu(false)}

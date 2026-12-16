@@ -44,3 +44,22 @@
   font-size: var(--fs-22);
   font-weight: 600;
 }
+.endRow {
+  display: flex;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  padding-bottom: var(--sp-4);
+}
+.headerActions {
+  display: flex;
+  align-items: center;
+}
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: var(--line, var(--ink));
+  border: 2px solid var(--panel);
+}

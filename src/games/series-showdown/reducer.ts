@@ -12,12 +12,9 @@ export interface Trivia {
 export type Pack = 'tv' | 'marvel';
 export const PACKS: Record<Pack, Trivia[]> = trivia as Record<Pack, Trivia[]>;
 export const PACK_LABELS: Record<Pack, string> = { tv: 'TV series', marvel: 'Marvel' };
-export const QUESTION_MS = 12_000;
 
 export interface AnswerRecord {
   choice: number;
-  /** Time taken in ms, or null in one-phone mode (no speed bonus). */
-  ms: number | null;
 }
 
 export interface Slot {
@@ -36,20 +33,17 @@ export interface SeriesState {
   phase: 'pack' | 'asking' | 'reveal' | 'done';
   scores: Record<Seat, number>;
   answers: Partial<Record<Seat, AnswerRecord>>;
-  /** Seat that earned the speed bonus on the current question, if any. */
-  bonus: Seat | null;
 }
 
 export type SeriesAction =
   | { type: 'pack'; pack: Pack }
-  | { type: 'answer'; qi: number; choice: number; ms?: number }
-  | { type: 'timeout'; qi: number }
+  | { type: 'answer'; qi: number; choice: number }
   | { type: 'next'; qi: number };
 
 export const questionCount = (lengthMin: Length): number => (lengthMin <= 2 ? 6 : 12);
 
 export function init({ seed, lengthMin }: { seed: number; lengthMin: Length }): SeriesState {
-  return { seed, lengthMin, pack: null, slots: [], qi: 0, phase: 'pack', scores: { a: 0, b: 0 }, answers: {}, bonus: null };
+  return { seed, lengthMin, pack: null, slots: [], qi: 0, phase: 'pack', scores: { a: 0, b: 0 }, answers: {} };
 }
 
 function buildSlots(seed: number, pack: Pack, lengthMin: Length): Slot[] {
@@ -75,18 +69,10 @@ export function shown(s: SeriesState): { q: Trivia; options: string[]; correct: 
 function reveal(s: SeriesState): SeriesState {
   const { correct } = shown(s);
   const scores = { ...s.scores };
-  const right: Seat[] = (['a', 'b'] as Seat[]).filter((p) => s.answers[p]?.choice === correct);
-  right.forEach((p) => (scores[p] += 2));
-  let bonus: Seat | null = null;
-  if (right.length === 2) {
-    const ma = s.answers.a?.ms;
-    const mb = s.answers.b?.ms;
-    if (ma != null && mb != null && ma !== mb) {
-      bonus = ma < mb ? 'a' : 'b';
-      scores[bonus] += 1;
-    }
-  }
-  return { ...s, phase: 'reveal', scores, bonus };
+  (['a', 'b'] as Seat[]).forEach((p) => {
+    if (s.answers[p]?.choice === correct) scores[p] += 1;
+  });
+  return { ...s, phase: 'reveal', scores };
 }
 
 export function reduce(s: SeriesState, action: SeriesAction, seat: Seat): SeriesState {
@@ -99,19 +85,13 @@ export function reduce(s: SeriesState, action: SeriesAction, seat: Seat): Series
     case 'answer': {
       if (s.phase !== 'asking' || s.answers[seat]) return s;
       if (!Number.isInteger(action.choice) || action.choice < 0 || action.choice > 3) return s;
-      const ms =
-        typeof action.ms === 'number' && Number.isFinite(action.ms)
-          ? Math.min(Math.max(action.ms, 0), QUESTION_MS)
-          : null;
-      const next = { ...s, answers: { ...s.answers, [seat]: { choice: action.choice, ms } } };
+      const next = { ...s, answers: { ...s.answers, [seat]: { choice: action.choice } } };
       return next.answers.a && next.answers.b ? reveal(next) : next;
     }
-    case 'timeout':
-      return s.phase === 'asking' ? reveal(s) : s;
     case 'next': {
       if (s.phase !== 'reveal') return s;
       if (s.qi + 1 >= s.slots.length) return { ...s, phase: 'done' };
-      return { ...s, qi: s.qi + 1, phase: 'asking', answers: {}, bonus: null };
+      return { ...s, qi: s.qi + 1, phase: 'asking', answers: {} };
     }
     default:
       return s;

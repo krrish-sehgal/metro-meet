@@ -15,7 +15,7 @@ export function initialRoom(local: boolean): RoomState {
   };
 }
 
-function begin(state: RoomState, gameId: string, lengthMin: NonNullable<RoomState['lengthMin']>, seed: number, now: number, kind: 'start' | 'again'): RoomState {
+function begin(state: RoomState, gameId: string, lengthMin: NonNullable<RoomState['lengthMin']>, seed: number, _now: number, kind: 'start' | 'again'): RoomState {
   const game = gameById(gameId);
   if (!game || !game.lengths.includes(lengthMin)) return state;
   const gameState = game.init({ seed, lengthMin });
@@ -25,7 +25,7 @@ function begin(state: RoomState, gameId: string, lengthMin: NonNullable<RoomStat
     phase: over ? 'ended' : 'playing',
     gameId,
     lengthMin,
-    endsAt: now + lengthMin * 60_000,
+    endsAt: null,
     gameState,
     endReason: over ? 'over' : null,
     startCount: state.startCount + 1,
@@ -51,13 +51,6 @@ export function roomReduce(state: RoomState, action: RoomAction, seat: Seat): Ro
       return { ...state, gameId: game.id, lengthMin: keep };
     }
 
-    case 'pick_length': {
-      if (seat !== 'a' || state.phase !== 'picking' || !state.gameId) return state;
-      const game = gameById(state.gameId);
-      if (!game || !game.lengths.includes(action.lengthMin)) return state;
-      return { ...state, lengthMin: action.lengthMin };
-    }
-
     case 'start':
       if (seat !== 'a' || state.phase !== 'picking' || !state.gameId || !state.lengthMin) return state;
       return begin(state, state.gameId, state.lengthMin, action.seed ?? 1, action.now ?? 0, 'start');
@@ -71,10 +64,6 @@ export function roomReduce(state: RoomState, action: RoomAction, seat: Seat): Ro
       if (game.isOver?.(next)) return { ...state, gameState: next, phase: 'ended', endReason: 'over' };
       return { ...state, gameState: next };
     }
-
-    case 'tick':
-      if (state.phase !== 'playing' || state.endsAt == null || action.now == null) return state;
-      return action.now >= state.endsAt ? { ...state, phase: 'ended', endReason: 'time' } : state;
 
     case 'play_again':
       if (state.phase !== 'ended' || !state.gameId || !state.lengthMin) return state;

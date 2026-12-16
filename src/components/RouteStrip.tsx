@@ -15,6 +15,7 @@ export interface RouteStripProps {
 export function RouteStrip({ line, byStation, current, animate, onPick }: RouteStripProps) {
   const [shown, setShown] = useState(animate ? 0 : line.stations.length);
   const curRef = useRef<HTMLElement | null>(null);
+  const scrollerRef = useRef<HTMLDivElement | null>(null);
   const n = line.stations.length;
 
   // the single orchestrated moment: dots light up one by one
@@ -39,11 +40,19 @@ export function RouteStrip({ line, byStation, current, animate, onPick }: RouteS
   }, [animate, n, line.id]);
 
   useEffect(() => {
-    curRef.current?.scrollIntoView({ inline: 'center', block: 'nearest' });
+    // centre the current station without scrolling the page itself
+    const sc = scrollerRef.current;
+    const el = curRef.current;
+    if (!sc || !el) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const a = el.getBoundingClientRect();
+    const b = sc.getBoundingClientRect();
+    const left = sc.scrollLeft + (a.left - b.left) + a.width / 2 - sc.clientWidth / 2;
+    sc.scrollTo({ left: Math.max(0, left), behavior: reduce ? 'auto' : 'smooth' });
   }, [current, line.id]);
 
   return (
-    <div className={s.scroller} role="list" aria-label={`${line.name} stations`}>
+    <div ref={scrollerRef} className={s.scroller} role="list" aria-label={`${line.name} stations`}>
       <div className={s.track}>
         {line.stations.map((name, idx) => {
           const count = byStation?.[idx] ?? 0;

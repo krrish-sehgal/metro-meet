@@ -1,0 +1,784 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-16T07:43:08Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 906772268,
+  "lat": 28.6040856,
+  "lon": 77.2896420,
+  "tags": {
+    "name": "Mayur Vihar - I (Blue Line)",
+    "name:hi": "मयूर विहार-१",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/22)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 906780869,
+  "lat": 28.5945081,
+  "lon": 77.2945485,
+  "tags": {
+    "name": "Mayur Vihar Extension",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/22)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "MVE",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1988668281,
+  "lat": 28.6500446,
+  "lon": 77.2376857,
+  "tags": {
+    "addr:postcode": "110006",
+    "name": "Jama Masjid",
+    "name:hi": "जामा मस्जिद",
+    "name:ur": "جامع مسجد",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/22)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "JAMD",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2833526656,
+  "lat": 28.5892816,
+  "lon": 77.1694377,
+  "tags": {
+    "name": "Durgabai Deshmukh South Campus",
+    "name:hi": "दुर्गाबाई देशमुख साउथ कैंपस",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4676900933,
+  "lat": 28.6200437,
+  "lon": 77.3054069,
+  "tags": {
+    "description": "metro station",
+    "name": "East Vinod Nagar - Mayur Vihar - II",
+    "name:fa": "وینود نگر شرقی - مایور ویهار ۲",
+    "name:hi": "पूर्वी विनोद नगर - मयूर विहार - II",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/22)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "VENT",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q30646922",
+    "wikipedia": "en:East Vinod Nagar - Mayur Vihar-II metro station"
+  }
+},
+{
+  "type": "node",
+  "id": 4849443433,
+  "lat": 28.4570728,
+  "lon": 77.5002978,
+  "tags": {
+    "name": "Knowledge Park II",
+    "name:hi": "नॉलेज पार्क II",
+    "network": "Noida Metro",
+    "operator": "Noida Metro Rail Corporation",
+    "public_transport": "stop_position",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5732543219,
+  "lat": 28.6509769,
+  "lon": 77.2384237,
+  "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "check_date:shelter": "2024-02-14",
+    "highway": "bus_stop",
+    "name": "Jama Masjid",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5732544107,
+  "lat": 28.6512237,
+  "lon": 77.2378285,
+  "tags": {
+    "addr:postcode": "110006",
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Jama Masjid",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5738751508,
+  "lat": 28.5893826,
+  "lon": 77.1697824,
+  "tags": {
+    "highway": "elevator",
+    "name": "Durgabai Deshmukh South Campus",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "railway": "subway_entrance",
+    "ref": "4",
+    "subway": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5738752559,
+  "lat": 28.5890820,
+  "lon": 77.1699963,
+  "tags": {
+    "name": "Durgabai Deshmukh South Campus Gate Number 2",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "railway": "subway_entrance",
+    "ref": "2",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5738752560,
+  "lat": 28.5896868,
+  "lon": 77.1687525,
+  "tags": {
+    "name": "Durgabai Deshmukh South Campus Gate Number 1",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "railway": "subway_entrance",
+    "ref": "1",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5777613685,
+  "lat": 28.4570311,
+  "lon": 77.5003351,
+  "tags": {
+    "name": "Knowledge Park II",
+    "name:hi": "नॉलेज पार्क II",
+    "network": "Noida Metro",
+    "operator": "Noida Metro Rail Corporation",
+    "public_transport": "stop_position",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5777613909,
+  "lat": 28.5944669,
+  "lon": 77.2944279,
+  "tags": {
+    "name": "Mayur Vihar Extension",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/22)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "MVE",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5777613919,
+  "lat": 28.6040558,
+  "lon": 77.2895211,
+  "tags": {
+    "name": "Mayur Vihar - I (Blue Line)",
+    "name:hi": "मयूर विहार-१",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/22)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5777614174,
+  "lat": 28.6758851,
+  "lon": 77.3215135,
+  "tags": {
+    "name": "Dilshad Garden",
+    "name:hi": "दिलशाद गार्डन",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5777629203,
+  "lat": 28.6500172,
+  "lon": 77.2376384,
+  "tags": {
+    "addr:postcode": "110006",
+    "name": "Jama Masjid",
+    "name:hi": "जामा मस्जिद",
+    "name:ur": "جامع مسجد",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/22)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "ref": "JAMD",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5777631037,
+  "lat": 28.5893006,
+  "lon": 77.1694772,
+  "tags": {
+    "name": "Durgabai Deshmukh South Campus",
+    "name:hi": "दुर्गाबाई देशमुख साउथ कैंपस",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5818161659,
+  "lat": 28.6792515,
+  "lon": 77.3245013,
+  "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Dilshad Garden J & K Block",
+    "public_transport": "platform",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5950267737,
+  "lat": 28.6047973,
+  "lon": 77.2892996,
+  "tags": {
+    "name": "Mayur Vihar - I (Blue Line)",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "railway": "subway_entrance",
+    "ref": "1",
+    "subway": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6166529732,
+  "lat": 28.6494912,
+  "lon": 77.2375634,
+  "tags": {
+    "addr:postcode": "110006",
+    "name": "Jama Masjid Metro Gate No. 1",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "railway": "subway_entrance",
+    "ref": "1",
+    "subway": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6196100466,
+  "lat": 28.6060634,
+  "lon": 77.2992533,
+  "tags": {
+    "name": "Shree Ram Mandir Mayur Vihar",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/22)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6196100473,
+  "lat": 28.6056313,
+  "lon": 77.2980420,
+  "tags": {
+    "name": "Shree Ram Mandir Mayur Vihar",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/22)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6196100478,
+  "lat": 28.6036425,
+  "lon": 77.2909319,
+  "tags": {
+    "name": "Mayur Vihar - I (Pink Line)",
+    "name:fa": "مایور ویهار ۱ ​​(خط صورتی)",
+    "name:hi": "मयूर विहार-१",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/22)",
+    "opening_hours": "Mo-Su 05:30-23:30",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "MVP1",
+    "station": "subway",
+    "subway": "yes",
+    "toilets:wheelchair": "no",
+    "wheelchair": "yes",
+    "wikidata": "Q6798106",
+    "wikipedia": "en:Mayur Vihar-I metro station"
+  }
+},
+{
+  "type": "node",
+  "id": 6196100479,
+  "lat": 28.6058619,
+  "lon": 77.2987023,
+  "tags": {
+    "name": "Shree Ram Mandir Mayur Vihar",
+    "name:fa": "مایور ویهار، پاکت ۱",
+    "name:hi": "श्री राम मंदिर मयूर विहार",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/22)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "RMAR",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6354435917,
+  "lat": 28.6054841,
+  "lon": 77.2980247,
+  "tags": {
+    "name": "Shree Ram Mandir Mayur Vihar",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "railway": "subway_entrance",
+    "ref": "2",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6354435922,
+  "lat": 28.6057071,
+  "lon": 77.2977308,
+  "tags": {
+    "name": "Shree Ram Mandir Mayur Vihar",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "railway": "subway_entrance",
+    "ref": "1",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6405278616,
+  "lat": 28.6758240,
+  "lon": 77.3215147,
+  "tags": {
+    "name": "Dilshad Garden",
+    "name:hi": "दिलशाद गार्डन",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6539745133,
+  "lat": 28.6040640,
+  "lon": 77.2895398,
+  "tags": {
+    "name": "Mayur Vihar - I (Blue Line)",
+    "name:fa": "مایور ویهار ۱ (خط آبی)",
+    "name:hi": "मयूर विहार-१",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/22)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "MVP1",
+    "station": "subway",
+    "subway": "yes",
+    "toilets:wheelchair": "no",
+    "wheelchair": "yes",
+    "wikidata": "Q6798106",
+    "wikipedia": "en:Mayur Vihar-I metro station"
+  }
+},
+{
+  "type": "node",
+  "id": 6546811517,
+  "lat": 28.6760775,
+  "lon": 77.3115068,
+  "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "check_date:shelter": "2023-10-15",
+    "departures_board": "no",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Dilshad Garden GT Road",
+    "network": "Delhi Public Transport",
+    "operator": "Delhi Transport Corporation",
+    "public_transport": "platform",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6546811518,
+  "lat": 28.6758798,
+  "lon": 77.3116919,
+  "tags": {
+    "bench": "yes",
+    "bin": "no",
+    "bus": "yes",
+    "check_date:shelter": "2024-06-28",
+    "departures_board": "no",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Dilshad Garden GT Road",
+    "network": "Delhi Public Transport",
+    "operator": "Delhi Transport Corporation",
+    "public_transport": "platform",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6699181081,
+  "lat": 28.6055975,
+  "lon": 77.2975219,
+  "tags": {
+    "name": "Shree Ram Mandir Mayur Vihar",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "railway": "subway_entrance",
+    "ref": "1",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6884961739,
+  "lat": 28.6198149,
+  "lon": 77.3054388,
+  "tags": {
+    "name": "East Vinod Nagar-Mayur Vihar 2 Gate No.1",
+    "railway": "subway_entrance",
+    "ref": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 7944688540,
+  "lat": 28.5487993,
+  "lon": 77.4895582,
+  "tags": {
+    "name": "Knowledge Park V Station",
+    "proposed": "station",
+    "proposed:railway": "station",
+    "railway": "proposed",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9943458603,
+  "lat": 28.6507040,
+  "lon": 77.2380872,
+  "tags": {
+    "name": "Jama Masjid Metro Gate No. 4",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "railway": "subway_entrance",
+    "ref": "4",
+    "subway": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9943458604,
+  "lat": 28.6506159,
+  "lon": 77.2371064,
+  "tags": {
+    "addr:postcode": "110006",
+    "name": "Jama Masjid Metro Gate No. 2",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "railway": "subway_entrance",
+    "ref": "2",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9943458608,
+  "lat": 28.6514830,
+  "lon": 77.2381760,
+  "tags": {
+    "name": "Jama Masjid Metro Gate No. 3",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "railway": "subway_entrance",
+    "ref": "3",
+    "subway": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11034898964,
+  "lat": 28.6035543,
+  "lon": 77.2899208,
+  "tags": {
+    "name": "Mayur Vihar Phase 1",
+    "railway": "subway_entrance",
+    "ref": "1",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11518570706,
+  "lat": 28.6759541,
+  "lon": 77.3138588,
+  "tags": {
+    "bench": "yes",
+    "bin": "no",
+    "bus": "yes",
+    "lit": "yes",
+    "name": "Dilshad Garden GT Road",
+    "name:hi": "दिलशाद गार्डन जी टी रोड",
+    "public_transport": "platform",
+    "route_ref": "165A;165;212;214;221;623EXT",
+    "shelter": "yes",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13626290454,
+  "lat": 28.6031626,
+  "lon": 77.2901539,
+  "tags": {
+    "level": "0",
+    "name": "Mayur Vihar - 1 Metro Station Gate Number 3",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "railway": "subway_entrance",
+    "ref": "3",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13626290455,
+  "lat": 28.6038004,
+  "lon": 77.2918901,
+  "tags": {
+    "level": "0",
+    "name": "Mayur Vihar - 1 Metro Station Gate Number 4",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "railway": "subway_entrance",
+    "ref": "4",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13626290457,
+  "lat": 28.6036816,
+  "lon": 77.2915640,
+  "tags": {
+    "highway": "elevator",
+    "level": "0",
+    "name": "Mayur Vihar - 1 Metro Station Lift Number 4A",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "railway": "subway_entrance",
+    "ref": "4A",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13626290458,
+  "lat": 28.6032444,
+  "lon": 77.2901796,
+  "tags": {
+    "highway": "elevator",
+    "level": "0",
+    "name": "Mayur Vihar - 1 Metro Station Lift Number 6A",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "railway": "subway_entrance",
+    "ref": "6A",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13626290459,
+  "lat": 28.6034045,
+  "lon": 77.2899163,
+  "tags": {
+    "highway": "elevator",
+    "level": "0",
+    "name": "Mayur Vihar - 1 Metro Station Lift Number 2",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "railway": "subway_entrance",
+    "ref": "2",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13626290461,
+  "lat": 28.6033940,
+  "lon": 77.2898802,
+  "tags": {
+    "level": "0",
+    "name": "Mayur Vihar - 1 Metro Station Gate Number 2",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "railway": "subway_entrance",
+    "ref": "2",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13626310592,
+  "lat": 28.6048985,
+  "lon": 77.2891504,
+  "tags": {
+    "level": "0",
+    "name": "Mayur Vihar - 1 Metro Station Gate Number 1",
+    "network": "Delhi Metro",
+    "note": "Contributors are requested to not edit the \"network\" and the \"operator\" tags. (2023/06/23)",
+    "operator": "Delhi Metro Rail Corporation Limited",
+    "railway": "subway_entrance",
+    "ref": "1",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13652324957,
+  "lat": 28.4618507,
+  "lon": 77.4966050,
+  "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "covered": "yes",
+    "highway": "bus_stop",
+    "name": "Knowledge Park II",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "sign": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13652324969,
+  "lat": 28.4621786,
+  "lon": 77.4970529,
+  "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "covered": "yes",
+    "highway": "bus_stop",
+    "name": "Knowledge Park II",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "sign": "yes"
+  }
+}
+
+  ]
+}

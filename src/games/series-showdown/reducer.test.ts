@@ -32,35 +32,22 @@ describe('series showdown reducer', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('gives 2 + 1 bonus to the faster correct player', () => {
-    let s = start(1);
-    s = reduce(s, { type: 'answer', qi: 0, choice: correctOf(s), ms: 3000 }, 'a');
-    expect(s.phase).toBe('asking');
-    s = reduce(s, { type: 'answer', qi: 0, choice: correctOf(s), ms: 2000 }, 'b');
-    expect(s.phase).toBe('reveal');
-    expect(s.scores).toEqual({ a: 2, b: 3 });
-    expect(s.bonus).toBe('b');
-  });
-
-  it('no bonus without timings or when only one is right', () => {
+  it('gives 1 point per correct answer and reveals only after both answer', () => {
     let s = start(1);
     s = reduce(s, { type: 'answer', qi: 0, choice: correctOf(s) }, 'a');
-    s = reduce(s, { type: 'answer', qi: 0, choice: correctOf(s) }, 'b');
-    expect(s.scores).toEqual({ a: 2, b: 2 });
+    expect(s.phase).toBe('asking');
+    s = reduce(s, { type: 'answer', qi: 0, choice: correctOf(s), ms: 5 } as never, 'b');
+    expect(s.phase).toBe('reveal');
+    expect(s.scores).toEqual({ a: 1, b: 1 });
     let t = start(1);
-    t = reduce(t, { type: 'answer', qi: 0, choice: correctOf(t), ms: 100 }, 'a');
-    t = reduce(t, { type: 'answer', qi: 0, choice: wrongOf(t), ms: 50 }, 'b');
-    expect(t.scores).toEqual({ a: 2, b: 0 });
-    expect(t.bonus).toBeNull();
+    t = reduce(t, { type: 'answer', qi: 0, choice: correctOf(t) }, 'a');
+    t = reduce(t, { type: 'answer', qi: 0, choice: wrongOf(t) }, 'b');
+    expect(t.scores).toEqual({ a: 1, b: 0 });
   });
 
-  it('timeout reveals with missing answers, once', () => {
-    let s = start(2);
-    s = reduce(s, { type: 'answer', qi: 0, choice: correctOf(s), ms: 500 }, 'a');
-    s = reduce(s, { type: 'timeout', qi: 0 }, 'a');
-    expect(s.phase).toBe('reveal');
-    expect(s.scores).toEqual({ a: 2, b: 0 });
-    expect(reduce(s, { type: 'timeout', qi: 0 }, 'b')).toBe(s);
+  it('ignores timeout actions', () => {
+    const s = start(2);
+    expect(reduce(s, { type: 'timeout', qi: 0 } as never, 'a')).toBe(s);
   });
 
   it('starts in pack phase, ignores questions until a pack is picked, and pack picks once', () => {
@@ -93,7 +80,7 @@ describe('series showdown reducer', () => {
     }
     expect(s.phase).toBe('done');
     expect(isOver(s)).toBe(true);
-    expect(s.scores).toEqual({ a: 12, b: 0 });
-    expect(summary(s)).toBe('Player 1 wins, 12 to 0');
+    expect(s.scores).toEqual({ a: 6, b: 0 });
+    expect(summary(s)).toBe('Player 1 wins, 6 to 0');
   });
 });

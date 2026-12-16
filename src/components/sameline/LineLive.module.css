@@ -7,3 +7,5 @@
   font: inherit; font-size: 16px; min-height: 48px; padding: 0 var(--sp-3);
   border: 1px solid #C5CBD3; border-radius: 10px; background: var(--panel); color: var(--ink);
 }
+.mascot { display: flex; justify-content: center; }
+.skip { display: flex; flex-direction: column; gap: var(--sp-2); }

@@ -6,6 +6,8 @@ import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { ChoiceGrid } from '@/components/ChoiceGrid';
 import { DisplayPanel } from '@/components/DisplayPanel';
+import { Mascot } from '@/components/Mascot';
+import { ModePicker, type PlayMode } from '@/components/ModePicker';
 import { LedCount } from '@/components/LedCount';
 import { LedText } from '@/components/LedText';
 import { LedTicker } from '@/components/LedTicker';
@@ -23,6 +25,7 @@ export default function Dev() {
   const [open, setOpen] = useState(false);
   const [pass, setPass] = useState(false);
   const [pick, setPick] = useState('b');
+  const [mode, setMode] = useState<PlayMode>('host');
   const red = LINES[0];
 
   return (
@@ -54,6 +57,26 @@ export default function Dev() {
         <DisplayPanel label="Route strip sample">
           <RouteStrip line={red} byStation={{ 3: 2, 7: 1, 12: 4 }} current={7} animate />
         </DisplayPanel>
+      </section>
+
+      <section className={s.block}>
+        <h2>Mascot</h2>
+        <DisplayPanel label="Mascot sample">
+          <Mascot mood="cycle" size={48} />
+        </DisplayPanel>
+        <DisplayPanel label="Mascot moods">
+          <div className={s.stack}>
+            <Mascot mood="walk" size={32} />
+            <Mascot mood="hop" size={32} />
+            <Mascot mood="play" size={32} />
+          </div>
+        </DisplayPanel>
+      </section>
+
+      <section className={s.block}>
+        <h2>Mode picker</h2>
+        <ModePicker value={mode} onChange={setMode} />
+        <ModePicker value="host" onChange={() => {}} disabled={{ line: 'Pick a line first' }} />
       </section>
 
       <section className={s.block}>

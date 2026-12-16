@@ -1,0 +1,16 @@
+.lane {
+  position: relative;
+  width: 100%;
+  pointer-events: none;
+}
+.sprite {
+  position: absolute;
+  bottom: 0;
+  aspect-ratio: 1;
+  fill: var(--led);
+  filter: drop-shadow(0 0 3px rgba(255, 176, 0, 0.6));
+  pointer-events: none;
+}
+.flip {
+  transform: scaleX(-1);
+}

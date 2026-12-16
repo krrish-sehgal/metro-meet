@@ -3,7 +3,6 @@
 import { BottomBar } from '@/components/BottomBar';
 import { Button } from '@/components/Button';
 import { games } from '@/games/registry';
-import type { Length } from '@/games/types';
 import { blip } from '@/lib/sound';
 import type { RoomAction, RoomState } from '@/lib/room/types';
 import s from './Picker.module.css';
@@ -18,12 +17,6 @@ export function Picker({
   canChoose: boolean;
   dispatch(a: RoomAction): void;
 }) {
-  const choose = (gameId: string, len?: Length) => {
-    blip('tap');
-    if (room.gameId !== gameId) dispatch({ type: 'pick_game', gameId });
-    if (len) dispatch({ type: 'pick_length', lengthMin: len });
-  };
-
   return (
     <>
       <div className={r.body}>
@@ -33,31 +26,29 @@ export function Picker({
           {games.map((g) => {
             const selected = room.gameId === g.id;
             return (
-              <li key={g.id} className={[s.item, selected ? s.selected : ''].join(' ')}>
+              <li key={g.id}>
                 <button
                   type="button"
-                  className={s.main}
+                  className={[s.item, selected ? s.selected : ''].join(' ')}
                   disabled={!canChoose}
                   aria-pressed={selected}
-                  onClick={() => choose(g.id)}
+                  onClick={() => {
+                    blip('tap');
+                    dispatch({ type: 'pick_game', gameId: g.id });
+                  }}
                 >
-                  <span className={s.name}>{g.name}</span>
-                  <span className={s.blurb}>{g.blurb}</span>
+                  <span className={s.text}>
+                    <span className={s.name}>{g.name}</span>
+                    <span className={s.blurb}>{g.blurb}</span>
+                  </span>
+                  <span className={s.tick} aria-hidden="true">
+                    {selected && (
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
+                    )}
+                  </span>
                 </button>
-                <div className={s.lengths} role="group" aria-label={`${g.name} length`}>
-                  {g.lengths.map((l) => (
-                    <button
-                      key={l}
-                      type="button"
-                      className={[s.chip, selected && room.lengthMin === l ? s.chipOn : ''].join(' ')}
-                      disabled={!canChoose}
-                      aria-pressed={selected && room.lengthMin === l}
-                      onClick={() => choose(g.id, l)}
-                    >
-                      {l} min
-                    </button>
-                  ))}
-                </div>
               </li>
             );
           })}
@@ -65,7 +56,7 @@ export function Picker({
       </div>
       <BottomBar>
         {canChoose ? (
-          <Button disabled={!room.gameId || !room.lengthMin} onClick={() => dispatch({ type: 'start' })}>
+          <Button disabled={!room.gameId} onClick={() => dispatch({ type: 'start' })}>
             Start game
           </Button>
         ) : (
