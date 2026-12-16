@@ -1,59 +1,63 @@
-.list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.tile {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-3);
-}
-.item {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-3);
-  min-height: 72px;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
   background: var(--panel);
-  border: 2px solid transparent;
+  border: 1px solid rgba(20, 24, 31, 0.16);
   border-radius: var(--r-card);
-  padding: var(--sp-3) var(--sp-4);
   text-align: left;
   cursor: pointer;
-  transition: border-color 120ms ease;
 }
-.item:disabled {
+.tile:disabled {
   cursor: default;
 }
+.tile:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
 .selected {
-  border-color: var(--line, var(--ink));
+  border: 3px solid var(--line, var(--ink));
 }
-.text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.art {
+  position: relative;
+  flex: 0 0 65%;
+  min-height: 0;
+  padding: 6px 6px 0;
+  display: block;
 }
-.name {
-  font-size: var(--fs-17);
-  font-weight: 600;
-}
-.blurb {
-  color: var(--muted);
-  font-size: var(--fs-15);
-}
-.tick {
-  flex: none;
-  width: 32px;
-  height: 32px;
+.badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--led-off);
-}
-.selected .tick {
   background: var(--line, var(--ink));
-  border-color: var(--line, var(--ink));
   color: var(--line-ink, #fff);
+}
+.name {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-15);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.blurb {
+  min-height: 24px;
+  color: var(--muted);
+  font-size: var(--fs-15);
 }
 .waiting {
   color: var(--muted);
@@ -61,4 +65,9 @@
   min-height: 56px;
   display: flex;
   align-items: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile {
+    transition: none;
+  }
 }
