@@ -1,0 +1,16 @@
+.wrap {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+.wrap > :first-child {
+  font-size: 56px;
+}
+.caption {
+  font-family: var(--font-display), monospace;
+  font-weight: 600;
+  font-size: var(--fs-17);
+  color: var(--led);
+  opacity: 0.85;
+}

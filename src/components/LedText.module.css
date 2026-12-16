@@ -1,0 +1,11 @@
+.led {
+  font-family: var(--font-display), monospace;
+  color: var(--led);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 6px rgba(255, 176, 0, 0.45);
+}
+.sm { font-size: var(--fs-15); }
+.md { font-size: var(--fs-22); }
+.lg { font-size: var(--fs-44); }

@@ -1,0 +1,46 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  flex: 1;
+}
+.heading {
+  font-size: var(--fs-22);
+}
+.sub {
+  color: var(--muted);
+}
+.lost {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  border: 2px solid var(--ink);
+}
+.timerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.statusLine {
+  font-size: var(--fs-17);
+  font-weight: 600;
+}
+.centerCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.reasons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.endGrid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.summary {
+  font-size: var(--fs-22);
+  font-weight: 600;
+}

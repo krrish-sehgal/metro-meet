@@ -1,0 +1,10 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--sp-5);
+  min-height: 60dvh;
+}
+.inner {
+  padding: var(--sp-5) 0;
+}

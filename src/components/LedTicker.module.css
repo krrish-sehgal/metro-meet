@@ -1,0 +1,13 @@
+.ticker {
+  min-height: 2.4em;
+  display: flex;
+  align-items: center;
+}
+.line {
+  display: block;
+  animation: in 260ms var(--ease-out);
+}
+@keyframes in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}

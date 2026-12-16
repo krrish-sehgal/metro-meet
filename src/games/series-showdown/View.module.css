@@ -1,0 +1,44 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding-bottom: var(--sp-5);
+}
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.count {
+  margin: 0;
+  font-size: var(--fs-15);
+  color: var(--muted);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.show {
+  margin: 0;
+  font-size: var(--fs-15);
+  color: var(--muted);
+}
+.question {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-22);
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--ink);
+}
+.turn {
+  margin: 0;
+  font-size: var(--fs-17);
+  color: var(--ink);
+}
+.reveal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}

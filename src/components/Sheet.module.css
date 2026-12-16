@@ -1,0 +1,61 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 24, 31, 0.5);
+  animation: fade 200ms var(--ease-out);
+}
+.sheet {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 85dvh;
+  overflow-y: auto;
+  background: var(--panel);
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  padding: var(--sp-4) var(--sp-4) calc(var(--sp-5) + var(--safe-bottom));
+  animation: up 260ms var(--ease-out);
+  outline: none;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp-4);
+}
+.title {
+  font-family: var(--font-display), monospace;
+  font-size: var(--fs-22);
+  font-weight: 700;
+}
+.close {
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  background: transparent;
+  border: 0;
+  font-size: var(--fs-17);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}

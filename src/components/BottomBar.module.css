@@ -1,0 +1,13 @@
+.bar {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: var(--sp-4) 0 calc(var(--sp-4) + var(--safe-bottom));
+  background-color: var(--steel);
+  z-index: 5;
+}
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}

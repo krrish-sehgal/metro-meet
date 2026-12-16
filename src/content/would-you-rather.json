@@ -1,0 +1,568 @@
+{
+  "mixed": [
+    {
+      "a": "Always be ten minutes early",
+      "b": "Always be ten minutes late"
+    },
+    {
+      "a": "Have unlimited chai",
+      "b": "Have unlimited samosas"
+    },
+    {
+      "a": "Lose your phone for a week",
+      "b": "Lose your wallet for a week"
+    },
+    {
+      "a": "Study at night",
+      "b": "Study early in the morning"
+    },
+    {
+      "a": "Live in a hostel",
+      "b": "Live in a rented flat with friends"
+    },
+    {
+      "a": "Never have a surprise test",
+      "b": "Never have a pending assignment"
+    },
+    {
+      "a": "Always have a seat on the metro",
+      "b": "Always have a perfect phone battery"
+    },
+    {
+      "a": "Travel only by metro for a year",
+      "b": "Travel only by auto for a year"
+    },
+    {
+      "a": "Know every language",
+      "b": "Play every instrument"
+    },
+    {
+      "a": "Have a pet dog",
+      "b": "Have a pet cat"
+    },
+    {
+      "a": "Eat only street food for a month",
+      "b": "Eat only home food for a month"
+    },
+    {
+      "a": "Watch a movie in a theatre",
+      "b": "Watch it at home with friends"
+    },
+    {
+      "a": "Have summer all year",
+      "b": "Have winter all year"
+    },
+    {
+      "a": "Be great at cricket",
+      "b": "Be great at chess"
+    },
+    {
+      "a": "Have a free flight every year",
+      "b": "Have free food every weekend"
+    },
+    {
+      "a": "Wake up at 5 a.m. daily",
+      "b": "Sleep at 3 a.m. daily"
+    },
+    {
+      "a": "Have no exams",
+      "b": "Have no homework"
+    },
+    {
+      "a": "Be a famous actor",
+      "b": "Be a famous scientist"
+    },
+    {
+      "a": "Have a long weekend every week",
+      "b": "Have a long vacation every year"
+    },
+    {
+      "a": "Only listen to old songs",
+      "b": "Only listen to new songs"
+    },
+    {
+      "a": "Live by the sea",
+      "b": "Live in the mountains"
+    },
+    {
+      "a": "Have a personal chef",
+      "b": "Have a personal driver"
+    },
+    {
+      "a": "Give up social media for a year",
+      "b": "Give up streaming for a year"
+    },
+    {
+      "a": "Be the funniest person in the room",
+      "b": "Be the smartest person in the room"
+    },
+    {
+      "a": "Never be stuck in traffic",
+      "b": "Never wait in a queue"
+    },
+    {
+      "a": "Always know the right answer",
+      "b": "Always know the right thing to say"
+    },
+    {
+      "a": "Have a tiny house you love",
+      "b": "Have a huge house you barely use"
+    },
+    {
+      "a": "Have a rewind button for your day",
+      "b": "Have a pause button for your day"
+    },
+    {
+      "a": "Eat pizza daily",
+      "b": "Eat biryani daily"
+    },
+    {
+      "a": "Go to a concert",
+      "b": "Go to a stand-up show"
+    },
+    {
+      "a": "Learn to cook really well",
+      "b": "Learn to dance really well"
+    },
+    {
+      "a": "Have a notebook that does your notes",
+      "b": "Have a bag that never gets heavy"
+    },
+    {
+      "a": "Start a business after college",
+      "b": "Join a company right after college"
+    },
+    {
+      "a": "Work from home forever",
+      "b": "Work from an office with friends forever"
+    },
+    {
+      "a": "Be able to speak to animals",
+      "b": "Be able to speak to any person in their language"
+    },
+    {
+      "a": "Never feel cold",
+      "b": "Never feel hot"
+    },
+    {
+      "a": "Take a gap year to travel",
+      "b": "Go straight into a job"
+    },
+    {
+      "a": "Find a hundred rupees every day",
+      "b": "Get a free coffee every day"
+    },
+    {
+      "a": "Have a window seat always",
+      "b": "Have an aisle seat always"
+    },
+    {
+      "a": "Be known for being kind",
+      "b": "Be known for being brilliant"
+    },
+    {
+      "a": "Spend a day with a favourite actor",
+      "b": "Spend a day with a favourite cricketer"
+    },
+    {
+      "a": "Have a quiet morning",
+      "b": "Have a lively evening"
+    },
+    {
+      "a": "Play video games all weekend",
+      "b": "Go on a trek all weekend"
+    },
+    {
+      "a": "Have a really fast internet",
+      "b": "Have a really fast laptop"
+    },
+    {
+      "a": "Do group projects only",
+      "b": "Do solo projects only"
+    },
+    {
+      "a": "Have a photographic memory",
+      "b": "Have a super fast reading speed"
+    },
+    {
+      "a": "Wear one outfit forever",
+      "b": "Wear a different outfit daily"
+    },
+    {
+      "a": "Eat spicy food only",
+      "b": "Eat sweet food only"
+    },
+    {
+      "a": "Have one great friend",
+      "b": "Have a hundred casual friends"
+    },
+    {
+      "a": "Be able to fly short distances",
+      "b": "Be able to turn invisible for a minute a day"
+    },
+    {
+      "a": "Spend a rainy day indoors with a book",
+      "b": "Spend a rainy day outside in the rain"
+    },
+    {
+      "a": "Always have the best playlist",
+      "b": "Always have the best snacks"
+    },
+    {
+      "a": "Be a part of a college fest team",
+      "b": "Be a part of a sports team"
+    },
+    {
+      "a": "Skip breakfast",
+      "b": "Skip dinner"
+    },
+    {
+      "a": "Be a morning person",
+      "b": "Be a night owl"
+    },
+    {
+      "a": "Have a free hostel room",
+      "b": "Have a free canteen meal plan"
+    },
+    {
+      "a": "Take a train journey across India",
+      "b": "Take a road trip across India"
+    },
+    {
+      "a": "Have a hobby that earns money",
+      "b": "Have a job you enjoy"
+    },
+    {
+      "a": "Have a super-comfortable bed",
+      "b": "Have a super-comfortable chair"
+    },
+    {
+      "a": "Never forget a face",
+      "b": "Never forget a name"
+    },
+    {
+      "a": "Own a vintage car",
+      "b": "Own a modern bike"
+    },
+    {
+      "a": "Have a pocket-sized library",
+      "b": "Have a pocket-sized cinema"
+    },
+    {
+      "a": "Learn something new every week",
+      "b": "Master one thing over a year"
+    },
+    {
+      "a": "Have a day with no phone calls",
+      "b": "Have a day with no messages"
+    },
+    {
+      "a": "Go back to school for a day",
+      "b": "Jump ahead ten years for a day"
+    },
+    {
+      "a": "Be an expert in food",
+      "b": "Be an expert in travel"
+    },
+    {
+      "a": "Sing really well",
+      "b": "Draw really well"
+    },
+    {
+      "a": "Have a rooftop to hang out on",
+      "b": "Have a garden to hang out in"
+    },
+    {
+      "a": "Watch sunrise daily",
+      "b": "Watch sunset daily"
+    },
+    {
+      "a": "Take a boat ride",
+      "b": "Take a toy-train ride"
+    },
+    {
+      "a": "Plan every trip carefully",
+      "b": "Pack up and go on impulse"
+    },
+    {
+      "a": "Cook for your friends",
+      "b": "Have your friends cook for you"
+    },
+    {
+      "a": "Have more time",
+      "b": "Have more energy"
+    },
+    {
+      "a": "Walk through the old city lanes",
+      "b": "Walk through a quiet park"
+    },
+    {
+      "a": "Always get your first choice",
+      "b": "Always get a pleasant surprise"
+    },
+    {
+      "a": "Have an instant cold coffee",
+      "b": "Have an instant hot chai"
+    },
+    {
+      "a": "Know your future",
+      "b": "Change your past"
+    },
+    {
+      "a": "Sit on the last bench",
+      "b": "Sit on the first bench"
+    },
+    {
+      "a": "Learn from videos",
+      "b": "Learn from books"
+    },
+    {
+      "a": "Have a teacher who is strict but fair",
+      "b": "Have a teacher who is fun but easy"
+    }
+  ],
+  "christmas": [
+    {
+      "a": "Get a Secret Santa gift you love",
+      "b": "Give a Secret Santa gift everyone loves"
+    },
+    {
+      "a": "Spend winter break at home",
+      "b": "Spend winter break on a trip with friends"
+    },
+    {
+      "a": "Eat plum cake all week",
+      "b": "Eat gajar ka halwa all week"
+    },
+    {
+      "a": "Have a hostel Christmas party",
+      "b": "Have a cosy movie night in your room"
+    },
+    {
+      "a": "Wake up to thick Delhi fog every morning",
+      "b": "Wake up to a sunny winter morning every day"
+    },
+    {
+      "a": "Wear a Santa cap all day",
+      "b": "Wear a sweater with reindeer on it all day"
+    },
+    {
+      "a": "Get a surprise gift on the metro",
+      "b": "Give a surprise gift to a stranger"
+    },
+    {
+      "a": "Open presents early",
+      "b": "Wait until Christmas morning"
+    },
+    {
+      "a": "Drink hot chocolate every evening",
+      "b": "Drink masala chai every evening"
+    },
+    {
+      "a": "Decorate the Christmas tree",
+      "b": "Eat the Christmas dinner"
+    },
+    {
+      "a": "Have a white Christmas in the hills",
+      "b": "Have a warm Christmas on a beach"
+    },
+    {
+      "a": "Sleep under a heavy razai all day",
+      "b": "Go out for a long winter walk"
+    },
+    {
+      "a": "Sing carols with friends",
+      "b": "Watch Christmas movies with friends"
+    },
+    {
+      "a": "Get a week of extra holidays",
+      "b": "Get a free train ticket anywhere"
+    },
+    {
+      "a": "Bake cookies for the whole hostel",
+      "b": "Be the one who eats the cookies"
+    },
+    {
+      "a": "Get one big gift",
+      "b": "Get ten small gifts"
+    },
+    {
+      "a": "Have a bonfire with friends",
+      "b": "Have a rooftop dinner with friends"
+    },
+    {
+      "a": "Wear mufflers all winter",
+      "b": "Never feel the cold at all"
+    },
+    {
+      "a": "Be Secret Santa for a friend",
+      "b": "Have a friend as your Secret Santa"
+    },
+    {
+      "a": "Visit a Christmas market",
+      "b": "Visit a winter food festival"
+    },
+    {
+      "a": "Have winter break twice as long",
+      "b": "Have summer break twice as long"
+    },
+    {
+      "a": "Wrap gifts neatly",
+      "b": "Hide gifts in funny places"
+    },
+    {
+      "a": "Have roasted peanuts on a cold night",
+      "b": "Have hot jalebi on a cold night"
+    },
+    {
+      "a": "Take a winter trek",
+      "b": "Take a cosy cafe afternoon"
+    },
+    {
+      "a": "Get a fireplace in your room",
+      "b": "Get a rooftop terrace"
+    },
+    {
+      "a": "Stay up till midnight on Christmas Eve",
+      "b": "Sleep early and wake up fresh"
+    },
+    {
+      "a": "Have a quiet Christmas at home",
+      "b": "Have a loud Christmas with a crowd"
+    },
+    {
+      "a": "Make a New Year plan with friends",
+      "b": "Make a New Year plan just for yourself"
+    },
+    {
+      "a": "Get hot soup on every cold day",
+      "b": "Get hot momos on every cold day"
+    },
+    {
+      "a": "Be a Santa for a day",
+      "b": "Be a reindeer for a day"
+    }
+  ],
+  "avengers": [
+    {
+      "a": "Have Iron Man's suit",
+      "b": "Have Thor's hammer"
+    },
+    {
+      "a": "Be as strong as Hulk",
+      "b": "Be as fast as Quicksilver"
+    },
+    {
+      "a": "Be able to fly like Captain Marvel",
+      "b": "Be able to shrink like Ant-Man"
+    },
+    {
+      "a": "Have Doctor Strange's magic",
+      "b": "Have Spider-Man's web-shooters"
+    },
+    {
+      "a": "Team up with Captain America",
+      "b": "Team up with Black Widow"
+    },
+    {
+      "a": "Have Black Panther's suit",
+      "b": "Have Hawkeye's bow"
+    },
+    {
+      "a": "Be as smart as Tony Stark",
+      "b": "Be as strong as Captain America"
+    },
+    {
+      "a": "Fight alongside Thor",
+      "b": "Fight alongside Hulk"
+    },
+    {
+      "a": "Have Vision's mind",
+      "b": "Have Rocket's tech skills"
+    },
+    {
+      "a": "Live in Wakanda",
+      "b": "Live in Asgard"
+    },
+    {
+      "a": "Have Groot as a friend",
+      "b": "Have Rocket as a friend"
+    },
+    {
+      "a": "Be Spider-Man for a day",
+      "b": "Be Iron Man for a day"
+    },
+    {
+      "a": "Have the shield of Captain America",
+      "b": "Have the bow of Hawkeye"
+    },
+    {
+      "a": "Learn magic from Doctor Strange",
+      "b": "Learn gadgets from Tony Stark"
+    },
+    {
+      "a": "Be able to lift Mjolnir",
+      "b": "Be able to wear the Iron Man suit"
+    },
+    {
+      "a": "Travel like Doctor Strange through portals",
+      "b": "Travel like Thor with the Bifrost"
+    },
+    {
+      "a": "Be the smartest Avenger",
+      "b": "Be the strongest Avenger"
+    },
+    {
+      "a": "Have Falcon's wings",
+      "b": "Have Iron Man's repulsors"
+    },
+    {
+      "a": "Take a road trip with the Guardians",
+      "b": "Take a lab tour with the Avengers"
+    },
+    {
+      "a": "Have Black Widow's spy skills",
+      "b": "Have Hawkeye's aim"
+    },
+    {
+      "a": "Have Hulk's strength with his temper",
+      "b": "Have Bruce Banner's calm with no strength"
+    },
+    {
+      "a": "Be a hero everyone knows",
+      "b": "Be a hero nobody knows"
+    },
+    {
+      "a": "Have Captain America's shield and speed",
+      "b": "Have Thor's lightning and strength"
+    },
+    {
+      "a": "Be a sidekick to Iron Man",
+      "b": "Be a sidekick to Doctor Strange"
+    },
+    {
+      "a": "Wear Star-Lord's headphones",
+      "b": "Wear Nebula's armour"
+    },
+    {
+      "a": "Have Ant-Man's size powers",
+      "b": "Have Scarlet Witch's reality powers"
+    },
+    {
+      "a": "Have breakfast with the Avengers",
+      "b": "Have a movie night with the Avengers"
+    },
+    {
+      "a": "Work in Stark Industries",
+      "b": "Train at the Avengers compound"
+    },
+    {
+      "a": "Be as funny as Star-Lord",
+      "b": "Be as cool as Black Panther"
+    },
+    {
+      "a": "Have Wanda's mind powers",
+      "b": "Have Vision's flying powers"
+    }
+  ]
+}

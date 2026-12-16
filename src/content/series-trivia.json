@@ -1,0 +1,2316 @@
+{
+ "tv": [
+  {
+   "show": "Friends",
+   "q": "What is Ross's job?",
+   "options": [
+    "Paleontologist",
+    "Chef",
+    "Actor",
+    "Lawyer"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Friends",
+   "q": "Which coffee shop do the friends hang out in?",
+   "options": [
+    "Java Joe's",
+    "Central Perk",
+    "The Daily Grind",
+    "Perk Place"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Friends",
+   "q": "What is the name of Joey's soap opera character?",
+   "options": [
+    "Gregory Hale",
+    "Stone Phillips",
+    "Drake Ramoray",
+    "Rick Bold"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Friends",
+   "q": "What is Monica's job?",
+   "options": [
+    "Doctor",
+    "Lawyer",
+    "Pilot",
+    "Chef"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Friends",
+   "q": "Which song is Phoebe famous for singing?",
+   "options": [
+    "Sticky Dog",
+    "Smelly Cat",
+    "Fuzzy Kitten",
+    "Grumpy Bird"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Friends",
+   "q": "What is the name of Ross's pet monkey?",
+   "options": [
+    "George",
+    "Bruno",
+    "Marcel",
+    "Kiko"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Friends",
+   "q": "What is the name of Phoebe's twin sister?",
+   "options": [
+    "Veronica",
+    "Carol",
+    "Emily",
+    "Ursula"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Friends",
+   "q": "What does Ross keep yelling while carrying a couch up the stairs?",
+   "options": [
+    "Pivot",
+    "Lift",
+    "Turn",
+    "Careful"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Friends",
+   "q": "What famous rule does Joey have about food?",
+   "options": [
+    "Food is only for breakfast",
+    "Never eat alone",
+    "Joey doesn't share food",
+    "Always tip well"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Friends",
+   "q": "Which phrase does Ross use to defend himself about his break with Rachel?",
+   "options": [
+    "I was not there",
+    "She started it",
+    "It was a mistake",
+    "We were on a break"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Friends",
+   "q": "Which character is a masseuse who also plays guitar and sings?",
+   "options": [
+    "Phoebe",
+    "Rachel",
+    "Monica",
+    "Janice"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "The Big Bang Theory",
+   "q": "How many times does Sheldon knock on a door?",
+   "options": [
+    "Two",
+    "Three",
+    "Four",
+    "Five"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "The Big Bang Theory",
+   "q": "What does Sheldon insist nobody else sits in?",
+   "options": [
+    "His desk chair",
+    "The driver's seat",
+    "The kitchen stool",
+    "His spot on the couch"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "The Big Bang Theory",
+   "q": "Where does Penny work as a waitress?",
+   "options": [
+    "The Cheesecake Factory",
+    "Central Perk",
+    "Denny's",
+    "Olive Garden"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "The Big Bang Theory",
+   "q": "What is Leonard's field?",
+   "options": [
+    "Neurobiology",
+    "Experimental physics",
+    "Theoretical physics",
+    "Geology"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "The Big Bang Theory",
+   "q": "Which of the four main guys does not have a doctorate?",
+   "options": [
+    "Leonard",
+    "Raj",
+    "Howard",
+    "Sheldon"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "The Big Bang Theory",
+   "q": "What is Raj's trouble early in the show?",
+   "options": [
+    "He can't speak around women",
+    "He can't count past ten",
+    "He refuses to wear shoes",
+    "He can't stand loud noise"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "The Big Bang Theory",
+   "q": "Which word does Sheldon say after pulling a prank?",
+   "options": [
+    "Eureka",
+    "Bazinga",
+    "Gotcha",
+    "Kapow"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "The Big Bang Theory",
+   "q": "What is the name of Raj's dog?",
+   "options": [
+    "Pepper",
+    "Ginger",
+    "Cinnamon",
+    "Nutmeg"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "The Big Bang Theory",
+   "q": "What does Amy Farrah Fowler study?",
+   "options": [
+    "Geology",
+    "Astronomy",
+    "Chemistry",
+    "Neurobiology"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "The Big Bang Theory",
+   "q": "Which spin-off follows Sheldon as a child?",
+   "options": [
+    "Little Sheldon",
+    "Young Sheldon",
+    "Baby Bazinga",
+    "Sheldon Origins"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "The Big Bang Theory",
+   "q": "What is Bernadette's field?",
+   "options": [
+    "Geology",
+    "Aerospace",
+    "Microbiology",
+    "Cosmology"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "The Office (US)",
+   "q": "Which Pennsylvania city is the Dunder Mifflin branch in?",
+   "options": [
+    "Pittsburgh",
+    "Harrisburg",
+    "Erie",
+    "Scranton"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "The Office (US)",
+   "q": "Who is the regional manager?",
+   "options": [
+    "Michael Scott",
+    "Dwight Schrute",
+    "Jim Halpert",
+    "Toby Flenderson"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "The Office (US)",
+   "q": "What does Dwight grow on his farm?",
+   "options": [
+    "Corn",
+    "Wheat",
+    "Beets",
+    "Potatoes"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "The Office (US)",
+   "q": "What does Jim famously put Dwight's stapler in?",
+   "options": [
+    "Water",
+    "Pudding",
+    "A drawer",
+    "Jell-O"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "The Office (US)",
+   "q": "What is written on Michael's mug?",
+   "options": [
+    "World's best boss",
+    "Number one manager",
+    "Boss of the year",
+    "Scranton's finest"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "The Office (US)",
+   "q": "What is Pam's job at the start of the show?",
+   "options": [
+    "Accountant",
+    "Receptionist",
+    "Salesperson",
+    "HR rep"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "The Office (US)",
+   "q": "Which animal does Angela love?",
+   "options": [
+    "Dogs",
+    "Rabbits",
+    "Birds",
+    "Cats"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "The Office (US)",
+   "q": "What does Stanley do in boring meetings?",
+   "options": [
+    "Crossword puzzles",
+    "Sudoku",
+    "Chess",
+    "Knitting"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "The Office (US)",
+   "q": "What is the name of Michael's action movie script?",
+   "options": [
+    "Mission Impossible 8",
+    "Threat Level Midnight",
+    "Agent Zero",
+    "Midnight Scarn"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "The Office (US)",
+   "q": "Who works in HR?",
+   "options": [
+    "Oscar Martinez",
+    "Kevin Malone",
+    "Toby Flenderson",
+    "Creed Bratton"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "The Office (US)",
+   "q": "What company does Michael start after he quits?",
+   "options": [
+    "The Michael Scott Paper Company",
+    "Scott and Co",
+    "Scranton Paper Works",
+    "Prime Paper"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Brooklyn Nine-Nine",
+   "q": "Who is the captain of the precinct?",
+   "options": [
+    "Terry Jeffords",
+    "Raymond Holt",
+    "Charles Boyle",
+    "Jake Peralta"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Brooklyn Nine-Nine",
+   "q": "Who is Jake's best friend and fellow detective?",
+   "options": [
+    "Terry Jeffords",
+    "Hitchcock",
+    "Charles Boyle",
+    "Scully"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Brooklyn Nine-Nine",
+   "q": "What is the name of Captain Holt's dog?",
+   "options": [
+    "Gouda",
+    "Brie",
+    "Swiss",
+    "Cheddar"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Brooklyn Nine-Nine",
+   "q": "What is Rosa's last name?",
+   "options": [
+    "Santiago",
+    "Diaz",
+    "Linetti",
+    "Peralta"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Brooklyn Nine-Nine",
+   "q": "What does Terry love to eat?",
+   "options": [
+    "Pizza",
+    "Waffles",
+    "Yogurt",
+    "Salad"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Brooklyn Nine-Nine",
+   "q": "What does Amy Santiago love organising with?",
+   "options": [
+    "Sticky notes",
+    "Highlighters",
+    "Planners",
+    "Binders"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Brooklyn Nine-Nine",
+   "q": "Which phrase does Jake repeat when he is nervous?",
+   "options": [
+    "Cool cool cool cool",
+    "Fine fine fine fine",
+    "Okay okay okay okay",
+    "Great great great great"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Brooklyn Nine-Nine",
+   "q": "What is the squad's yearly contest called?",
+   "options": [
+    "The Christmas Chase",
+    "The Summer Swap",
+    "The Halloween Heist",
+    "The Valentine Hunt"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Brooklyn Nine-Nine",
+   "q": "What is Gina Linetti's job?",
+   "options": [
+    "Detective",
+    "Sergeant",
+    "Medical examiner",
+    "Civilian administrator"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Brooklyn Nine-Nine",
+   "q": "What are Hitchcock and Scully mostly known for?",
+   "options": [
+    "Barely doing any work",
+    "Solving the most cases",
+    "Undercover missions",
+    "Training rookies"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Brooklyn Nine-Nine",
+   "q": "Which actor plays Jake Peralta?",
+   "options": [
+    "Andre Braugher",
+    "Andy Samberg",
+    "Terry Crews",
+    "Joe Lo Truglio"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Stranger Things",
+   "q": "Which US state is the town of Hawkins in?",
+   "options": [
+    "Ohio",
+    "Maine",
+    "Oregon",
+    "Indiana"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Stranger Things",
+   "q": "What is Eleven's special power?",
+   "options": [
+    "Telekinesis",
+    "Invisibility",
+    "Flight",
+    "Super speed"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Stranger Things",
+   "q": "What is the other world called?",
+   "options": [
+    "The Inside Out",
+    "The Upside Down",
+    "The Dark Realm",
+    "The Shadow Land"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Stranger Things",
+   "q": "Which food is Eleven known to love?",
+   "options": [
+    "Pancakes",
+    "Chocolate",
+    "Eggo waffles",
+    "Pizza"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Stranger Things",
+   "q": "What is the monster of season 1 called?",
+   "options": [
+    "The Demogorgon",
+    "The Mind Flayer",
+    "Vecna",
+    "The Demodog"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Stranger Things",
+   "q": "Which tabletop game do the boys play?",
+   "options": [
+    "Chess",
+    "Dungeons and Dragons",
+    "Monopoly",
+    "Risk"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Stranger Things",
+   "q": "Who is the police chief of Hawkins?",
+   "options": [
+    "Steve Harrington",
+    "Joyce Byers",
+    "Jim Hopper",
+    "Billy Hargrove"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Stranger Things",
+   "q": "Which boy goes missing in season 1?",
+   "options": [
+    "Mike Wheeler",
+    "Dustin Henderson",
+    "Lucas Sinclair",
+    "Will Byers"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Stranger Things",
+   "q": "Who is the main villain of season 4?",
+   "options": [
+    "The Demogorgon",
+    "Vecna",
+    "The Mind Flayer",
+    "Billy"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Stranger Things",
+   "q": "Which Kate Bush song saves Max in season 4?",
+   "options": [
+    "Wuthering Heights",
+    "Babooshka",
+    "Running Up That Hill",
+    "Cloudbusting"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Stranger Things",
+   "q": "What does Steve Harrington use as his favourite weapon?",
+   "options": [
+    "A crossbow",
+    "An axe",
+    "A shotgun",
+    "A baseball bat with nails"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Money Heist",
+   "q": "What is the real name of the Professor?",
+   "options": [
+    "Sergio Marquina",
+    "Andres Fonollosa",
+    "Arturo Roman",
+    "Martin Berrote"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Money Heist",
+   "q": "Which building does the gang rob first?",
+   "options": [
+    "The Bank of Spain",
+    "The Prado Museum",
+    "The Royal Mint of Spain",
+    "The Madrid Airport"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Money Heist",
+   "q": "What do the robbers wear?",
+   "options": [
+    "Black suits and clown masks",
+    "White overalls and plain masks",
+    "Blue uniforms and hats",
+    "Red jumpsuits and Dali masks"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Money Heist",
+   "q": "Which song becomes the anthem of the show?",
+   "options": [
+    "Bella Ciao",
+    "Despacito",
+    "La Bamba",
+    "Macarena"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Money Heist",
+   "q": "Who narrates the story?",
+   "options": [
+    "Nairobi",
+    "Tokyo",
+    "Rio",
+    "Berlin"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Money Heist",
+   "q": "How is Berlin related to the Professor?",
+   "options": [
+    "He is his cousin",
+    "He is his father",
+    "He is a friend",
+    "He is his brother"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Money Heist",
+   "q": "What are the robbers' code names based on?",
+   "options": [
+    "Cities",
+    "Planets",
+    "Animals",
+    "Gods"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Money Heist",
+   "q": "Who is Denver's father?",
+   "options": [
+    "Berlin",
+    "Moscow",
+    "Oslo",
+    "Helsinki"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Money Heist",
+   "q": "What code name does inspector Raquel Murillo take later?",
+   "options": [
+    "Madrid",
+    "Paris",
+    "Lisbon",
+    "Seville"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Money Heist",
+   "q": "What is the original language of the show?",
+   "options": [
+    "Spanish",
+    "Portuguese",
+    "Italian",
+    "French"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Money Heist",
+   "q": "Which member of the gang is the young hacker?",
+   "options": [
+    "Denver",
+    "Rio",
+    "Helsinki",
+    "Oslo"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Game of Thrones",
+   "q": "What are the words of House Stark?",
+   "options": [
+    "Hear me roar",
+    "Fire and blood",
+    "Winter is coming",
+    "Ours is the fury"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Game of Thrones",
+   "q": "Which animal is on the Lannister banner?",
+   "options": [
+    "A stag",
+    "A wolf",
+    "A dragon",
+    "A lion"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Game of Thrones",
+   "q": "Which animal is on the Stark banner?",
+   "options": [
+    "A lion",
+    "A direwolf",
+    "A kraken",
+    "A stag"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Game of Thrones",
+   "q": "Which group does Jon Snow join first?",
+   "options": [
+    "The Kingsguard",
+    "The City Watch",
+    "The Night's Watch",
+    "The Faceless Men"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Game of Thrones",
+   "q": "Which of these is one of Daenerys's dragons?",
+   "options": [
+    "Smaug",
+    "Toothless",
+    "Falkor",
+    "Drogon"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Game of Thrones",
+   "q": "What is the Iron Throne made from?",
+   "options": [
+    "Melted swords",
+    "Dragonbone",
+    "Gold",
+    "Black glass"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Game of Thrones",
+   "q": "What is the name of Arya's sword?",
+   "options": [
+    "Ice",
+    "Longclaw",
+    "Needle",
+    "Oathkeeper"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Game of Thrones",
+   "q": "Which nickname does Tyrion Lannister carry?",
+   "options": [
+    "The Hound",
+    "The Mountain",
+    "The Kingslayer",
+    "The Imp"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Game of Thrones",
+   "q": "What does the Night King lead?",
+   "options": [
+    "An army of the dead",
+    "The Dothraki",
+    "The Ironborn",
+    "The Free Folk"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Game of Thrones",
+   "q": "Who defeats the Night King?",
+   "options": [
+    "Jon Snow",
+    "Arya Stark",
+    "Bran Stark",
+    "Daenerys"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Game of Thrones",
+   "q": "What is the capital of the Seven Kingdoms?",
+   "options": [
+    "Winterfell",
+    "Dragonstone",
+    "Braavos",
+    "King's Landing"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Sacred Games",
+   "q": "Which city is Sacred Games set in?",
+   "options": [
+    "Mumbai",
+    "Delhi",
+    "Kolkata",
+    "Chennai"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Sacred Games",
+   "q": "Who plays Ganesh Gaitonde?",
+   "options": [
+    "Saif Ali Khan",
+    "Nawazuddin Siddiqui",
+    "Pankaj Tripathi",
+    "Manoj Bajpayee"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Sacred Games",
+   "q": "Who plays inspector Sartaj Singh?",
+   "options": [
+    "Nawazuddin Siddiqui",
+    "Jaideep Ahlawat",
+    "Saif Ali Khan",
+    "Neeraj Kabi"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Sacred Games",
+   "q": "What is Sartaj Singh's job?",
+   "options": [
+    "Police inspector",
+    "Journalist",
+    "Lawyer",
+    "Army officer"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Sacred Games",
+   "q": "How many days does Gaitonde give Sartaj to save the city?",
+   "options": [
+    "14",
+    "25",
+    "30",
+    "10"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Sacred Games",
+   "q": "Who wrote the novel the series is based on?",
+   "options": [
+    "Vikram Seth",
+    "Amitav Ghosh",
+    "Vikram Chandra",
+    "Chetan Bhagat"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Sacred Games",
+   "q": "Which platform released Sacred Games?",
+   "options": [
+    "Prime Video",
+    "Hotstar",
+    "SonyLIV",
+    "Netflix"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Sacred Games",
+   "q": "What does Gaitonde sometimes say about himself?",
+   "options": [
+    "That he is cursed",
+    "That he is god",
+    "That he is immortal",
+    "That he is invisible"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Sacred Games",
+   "q": "Which pair directed Sacred Games?",
+   "options": [
+    "Raj and DK",
+    "Hansal Mehta and Sudhir Mishra",
+    "Anurag Kashyap and Vikramaditya Motwane",
+    "Zoya Akhtar and Reema Kagti"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Sacred Games",
+   "q": "Which agency does Anjali Mathur work for?",
+   "options": [
+    "CBI",
+    "NIA",
+    "IB",
+    "RAW"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Sacred Games",
+   "q": "Sacred Games was the first Netflix original series from which country?",
+   "options": [
+    "India",
+    "UK",
+    "Brazil",
+    "Germany"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Mirzapur",
+   "q": "Who plays Kaleen Bhaiya?",
+   "options": [
+    "Ali Fazal",
+    "Divyenndu",
+    "Pankaj Tripathi",
+    "Vikrant Massey"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Mirzapur",
+   "q": "Who plays Guddu Pandit?",
+   "options": [
+    "Divyenndu",
+    "Pankaj Tripathi",
+    "Amit Sial",
+    "Ali Fazal"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Mirzapur",
+   "q": "Who plays Munna Tripathi?",
+   "options": [
+    "Divyenndu",
+    "Ali Fazal",
+    "Pankaj Tripathi",
+    "Shubham Tripathi"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Mirzapur",
+   "q": "Mirzapur is a city in which state?",
+   "options": [
+    "Bihar",
+    "Uttar Pradesh",
+    "Madhya Pradesh",
+    "Rajasthan"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Mirzapur",
+   "q": "What business does Kaleen Bhaiya use as his front?",
+   "options": [
+    "Sweets",
+    "Cloth",
+    "Tea",
+    "Carpets"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Mirzapur",
+   "q": "Who is Munna's father?",
+   "options": [
+    "Kaleen Bhaiya",
+    "Guddu Pandit",
+    "Sharad Shukla",
+    "Ramakant Pandit"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Mirzapur",
+   "q": "Which platform released Mirzapur?",
+   "options": [
+    "Netflix",
+    "Prime Video",
+    "Hotstar",
+    "SonyLIV"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Mirzapur",
+   "q": "Who is Guddu Pandit's brother?",
+   "options": [
+    "Munna",
+    "Sharad",
+    "Bablu",
+    "Golu"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Mirzapur",
+   "q": "Who plays Golu Gupta?",
+   "options": [
+    "Shweta Tripathi",
+    "Rasika Dugal",
+    "Harshita Gaur",
+    "Shriya Pilgaonkar"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Mirzapur",
+   "q": "What is the profession of the Pandit brothers' father?",
+   "options": [
+    "Teacher",
+    "Lawyer",
+    "Doctor",
+    "Policeman"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Mirzapur",
+   "q": "Who plays Beena Tripathi?",
+   "options": [
+    "Shweta Tripathi",
+    "Harshita Gaur",
+    "Rasika Dugal",
+    "Ila Arun"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Panchayat",
+   "q": "What is the name of the village in Panchayat?",
+   "options": [
+    "Mahua",
+    "Bairagi",
+    "Sultanpur",
+    "Phulera"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Panchayat",
+   "q": "What is Abhishek's job in the village?",
+   "options": [
+    "Teacher",
+    "Panchayat secretary",
+    "Bank clerk",
+    "Policeman"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Panchayat",
+   "q": "Who plays Abhishek Tripathi?",
+   "options": [
+    "Raghubir Yadav",
+    "Chandan Roy",
+    "Jitendra Kumar",
+    "Faisal Malik"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Panchayat",
+   "q": "Which exam does Abhishek want to prepare for?",
+   "options": [
+    "UPSC",
+    "JEE",
+    "GATE",
+    "CAT"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Panchayat",
+   "q": "Who plays the Pradhan, Manju Devi?",
+   "options": [
+    "Neena Gupta",
+    "Rasika Dugal",
+    "Shefali Shah",
+    "Seema Pahwa"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Panchayat",
+   "q": "Who is the Pradhan's husband, called pradhan-pati?",
+   "options": [
+    "Prahlad Pandey",
+    "Vikas",
+    "Brij Bhushan Dubey",
+    "Bhushan Singh"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Panchayat",
+   "q": "What is Vikas's role in the office?",
+   "options": [
+    "Deputy pradhan",
+    "Teacher",
+    "Driver",
+    "Office assistant"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Panchayat",
+   "q": "What is the name of the Pradhan's daughter?",
+   "options": [
+    "Rinki",
+    "Rani",
+    "Pinky",
+    "Gudiya"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Panchayat",
+   "q": "Which platform released Panchayat?",
+   "options": [
+    "Netflix",
+    "Prime Video",
+    "Hotstar",
+    "ZEE5"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Panchayat",
+   "q": "Which company produced Panchayat?",
+   "options": [
+    "Dharma Productions",
+    "Yash Raj Films",
+    "Excel Entertainment",
+    "TVF"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Panchayat",
+   "q": "Phulera is a village in which state?",
+   "options": [
+    "Uttar Pradesh",
+    "Bihar",
+    "Haryana",
+    "Madhya Pradesh"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Kota Factory",
+   "q": "Kota is a city in which state?",
+   "options": [
+    "Uttar Pradesh",
+    "Rajasthan",
+    "Gujarat",
+    "Madhya Pradesh"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Kota Factory",
+   "q": "Which subject does Jeetu Bhaiya teach?",
+   "options": [
+    "Chemistry",
+    "Maths",
+    "Physics",
+    "Biology"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Kota Factory",
+   "q": "Which exam are the students preparing for?",
+   "options": [
+    "IIT-JEE",
+    "NEET",
+    "UPSC",
+    "CAT"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Kota Factory",
+   "q": "How is the first season shot?",
+   "options": [
+    "In neon colours",
+    "In black and white",
+    "In sepia",
+    "As animation"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Kota Factory",
+   "q": "Who is the main student character?",
+   "options": [
+    "Uday",
+    "Meenal",
+    "Vaibhav",
+    "Vartika"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Kota Factory",
+   "q": "Where did Kota Factory first release?",
+   "options": [
+    "Netflix",
+    "Prime Video",
+    "SonyLIV",
+    "TVF Play and YouTube"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Kota Factory",
+   "q": "Who plays Jeetu Bhaiya?",
+   "options": [
+    "Mayur More",
+    "Jitendra Kumar",
+    "Ahsaas Channa",
+    "Ranjan Raj"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Kota Factory",
+   "q": "Where do the students in Kota Factory mostly live?",
+   "options": [
+    "In luxury hotels",
+    "In a palace",
+    "In hostels and rented rooms",
+    "On a ship"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Kota Factory",
+   "q": "What is Kota famous for?",
+   "options": [
+    "Textiles",
+    "Sweets",
+    "Marble",
+    "Coaching for entrance exams"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Kota Factory",
+   "q": "In which year did Kota Factory first release?",
+   "options": [
+    "2019",
+    "2017",
+    "2021",
+    "2015"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Kota Factory",
+   "q": "Who plays Vaibhav?",
+   "options": [
+    "Vicky Kaushal",
+    "Rajkummar Rao",
+    "Mayur More",
+    "Ayushmann Khurrana"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "TVF Pitchers",
+   "q": "What is Pitchers about?",
+   "options": [
+    "Four doctors in a hospital",
+    "Four cops in a city",
+    "Four chefs in a hotel",
+    "Four friends who quit jobs to start a company"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "TVF Pitchers",
+   "q": "Who plays Naveen Bansal?",
+   "options": [
+    "Naveen Kasturia",
+    "Jitendra Kumar",
+    "Abhay Mahajan",
+    "Arunabh Kumar"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "TVF Pitchers",
+   "q": "What is the main theme of Pitchers?",
+   "options": [
+    "Cricket",
+    "Starting a startup",
+    "Cooking",
+    "Space travel"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "TVF Pitchers",
+   "q": "In which year did Pitchers first release?",
+   "options": [
+    "2012",
+    "2018",
+    "2020",
+    "2015"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "TVF Pitchers",
+   "q": "Who founded TVF?",
+   "options": [
+    "Arunabh Kumar",
+    "Rajat Barmecha",
+    "Biswapati Sarkar",
+    "Sameer Saxena"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "TVF Pitchers",
+   "q": "Which of these is a TVF show?",
+   "options": [
+    "Sacred Games",
+    "Pitchers",
+    "Mirzapur",
+    "Scam 1992"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "TVF Pitchers",
+   "q": "What do the Pitchers friends hope to get from investors?",
+   "options": [
+    "A job",
+    "A visa",
+    "Funding",
+    "A degree"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "The Family Man",
+   "q": "Who plays Srikant Tiwari?",
+   "options": [
+    "Manoj Bajpayee",
+    "Sharib Hashmi",
+    "Sharad Kelkar",
+    "Neeraj Madhav"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "The Family Man",
+   "q": "What is the name of Srikant's secret agency?",
+   "options": [
+    "RAW",
+    "TASC",
+    "CBI",
+    "IB"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "The Family Man",
+   "q": "Who plays Srikant's wife, Suchi?",
+   "options": [
+    "Samantha",
+    "Shreya Dhanwanthary",
+    "Priyamani",
+    "Gul Panag"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "The Family Man",
+   "q": "Who plays Srikant's sidekick JK Talpade?",
+   "options": [
+    "Sharad Kelkar",
+    "Shahab Ali",
+    "Manoj Bajpayee",
+    "Sharib Hashmi"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "The Family Man",
+   "q": "Which platform released The Family Man?",
+   "options": [
+    "Netflix",
+    "Prime Video",
+    "Hotstar",
+    "SonyLIV"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "The Family Man",
+   "q": "Which duo created The Family Man?",
+   "options": [
+    "Anurag and Vikramaditya",
+    "Hansal and Sudhir",
+    "Raj and DK",
+    "Zoya and Reema"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "The Family Man",
+   "q": "What does Srikant's family think he does for a living?",
+   "options": [
+    "He is a teacher",
+    "He is a banker",
+    "He is a doctor",
+    "A regular office job"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "The Family Man",
+   "q": "How many children do Srikant and Suchi have?",
+   "options": [
+    "Two",
+    "One",
+    "Three",
+    "Four"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "The Family Man",
+   "q": "Who plays Raji in season 2?",
+   "options": [
+    "Priyamani",
+    "Tamannaah",
+    "Samantha",
+    "Kajal Aggarwal"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "The Family Man",
+   "q": "Which southern city is a big part of season 2?",
+   "options": [
+    "Kolkata",
+    "Pune",
+    "Goa",
+    "Chennai"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "The Family Man",
+   "q": "In which year did The Family Man first release?",
+   "options": [
+    "2019",
+    "2017",
+    "2021",
+    "2015"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Scam 1992",
+   "q": "Who plays Harshad Mehta?",
+   "options": [
+    "Hemant Kher",
+    "Pratik Gandhi",
+    "Shreya Dhanwanthary",
+    "Anant Mahadevan"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Scam 1992",
+   "q": "Which journalist breaks the story?",
+   "options": [
+    "Debashis Basu",
+    "Anjali Mathur",
+    "Radhika Apte",
+    "Sucheta Dalal"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Scam 1992",
+   "q": "Which platform released Scam 1992?",
+   "options": [
+    "SonyLIV",
+    "Netflix",
+    "Prime Video",
+    "Hotstar"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Scam 1992",
+   "q": "Who directed Scam 1992?",
+   "options": [
+    "Anurag Kashyap",
+    "Hansal Mehta",
+    "Raj Nidimoru",
+    "Nitesh Tiwari"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Scam 1992",
+   "q": "What is Harshad Mehta called in the show?",
+   "options": [
+    "The Wolf",
+    "The Bear",
+    "The Big Bull",
+    "The Banker"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Scam 1992",
+   "q": "Which stock exchange is at the heart of the story?",
+   "options": [
+    "BSE in Mumbai",
+    "NSE in Delhi",
+    "Nasdaq in New York",
+    "LSE in London"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Scam 1992",
+   "q": "Complete Harshad's line: Risk hai toh ___ hai",
+   "options": [
+    "Pyaar",
+    "Ishq",
+    "Paisa",
+    "Jeet"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Scam 1992",
+   "q": "Which book is the series based on?",
+   "options": [
+    "The Big Bull",
+    "Stock Market Tales",
+    "The Scam",
+    "The Bombay Boom"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Scam 1992",
+   "q": "Which year gives the series its title?",
+   "options": [
+    "1991",
+    "1999",
+    "2001",
+    "1992"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Scam 1992",
+   "q": "What is the name of Harshad's brother?",
+   "options": [
+    "Sudhir",
+    "Ashwin",
+    "Anil",
+    "Rakesh"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Scam 1992",
+   "q": "In which city is the story set?",
+   "options": [
+    "Delhi",
+    "Chennai",
+    "Mumbai",
+    "Kolkata"
+   ],
+   "answer": 2
+  }
+ ],
+ "marvel": [
+  {
+   "show": "Iron Man",
+   "q": "Who plays Tony Stark?",
+   "options": [
+    "Chris Evans",
+    "Robert Downey Jr.",
+    "Chris Hemsworth",
+    "Mark Ruffalo"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Iron Man",
+   "q": "What is the name of Tony's AI butler in the early films?",
+   "options": [
+    "Friday",
+    "Karen",
+    "J.A.R.V.I.S.",
+    "Edith"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Iron Man",
+   "q": "Where is Tony held captive at the start of the film?",
+   "options": [
+    "A desert in Egypt",
+    "A jungle in Peru",
+    "An island in Japan",
+    "A cave in Afghanistan"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Iron Man",
+   "q": "What keeps Tony's chest device powered?",
+   "options": [
+    "An arc reactor",
+    "The Mind Stone",
+    "The Tesseract",
+    "Vibranium"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "The Avengers",
+   "q": "Who is the main villain of The Avengers?",
+   "options": [
+    "Thanos",
+    "Ultron",
+    "Loki",
+    "Hela"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "The Avengers",
+   "q": "Which glowing cube does Loki want?",
+   "options": [
+    "The Orb",
+    "The Aether",
+    "The Gauntlet",
+    "The Tesseract"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "The Avengers",
+   "q": "Which city is attacked in the final battle?",
+   "options": [
+    "New York",
+    "Chicago",
+    "Los Angeles",
+    "Washington"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "The Avengers",
+   "q": "Who plays the Hulk in The Avengers?",
+   "options": [
+    "Edward Norton",
+    "Mark Ruffalo",
+    "Chris Pratt",
+    "Paul Rudd"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "The Avengers",
+   "q": "What is Hawkeye's weapon?",
+   "options": [
+    "A sword",
+    "A hammer",
+    "A shield",
+    "Bow and arrows"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Captain America: The First Avenger",
+   "q": "What is Steve Rogers' best friend called?",
+   "options": [
+    "Bucky Barnes",
+    "Sam Wilson",
+    "Nick Fury",
+    "Howard Stark"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Captain America: The First Avenger",
+   "q": "Which group does the Red Skull lead?",
+   "options": [
+    "SHIELD",
+    "Hydra",
+    "The Ten Rings",
+    "The Kree"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Captain America: The First Avenger",
+   "q": "What is Captain America's shield made of?",
+   "options": [
+    "Adamantium",
+    "Plain steel",
+    "Vibranium",
+    "Titanium"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Thor",
+   "q": "What is the name of Thor's hammer?",
+   "options": [
+    "Mjolnir",
+    "Stormbreaker",
+    "Gungnir",
+    "Needle"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Thor",
+   "q": "Which realm does Thor come from?",
+   "options": [
+    "Wakanda",
+    "Asgard",
+    "Xandar",
+    "Sakaar"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Thor",
+   "q": "Who is Thor's adopted brother?",
+   "options": [
+    "Heimdall",
+    "Balder",
+    "Loki",
+    "Hogun"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Thor",
+   "q": "Who plays Thor?",
+   "options": [
+    "Chris Evans",
+    "Chris Pratt",
+    "Chris Pine",
+    "Chris Hemsworth"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Guardians of the Galaxy",
+   "q": "What is Star-Lord's real name?",
+   "options": [
+    "Peter Parker",
+    "Peter Quill",
+    "Peter Banner",
+    "Peter Rogers"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Guardians of the Galaxy",
+   "q": "Which Guardian is a tree-like being?",
+   "options": [
+    "Drax",
+    "Rocket",
+    "Groot",
+    "Yondu"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Guardians of the Galaxy",
+   "q": "Which animal is Rocket?",
+   "options": [
+    "A fox",
+    "A cat",
+    "A squirrel",
+    "A raccoon"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Guardians of the Galaxy",
+   "q": "What music player does Peter Quill carry?",
+   "options": [
+    "A Walkman with a cassette tape",
+    "An iPod",
+    "A CD player",
+    "A gramophone"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Avengers: Age of Ultron",
+   "q": "Who builds Ultron?",
+   "options": [
+    "Hank Pym",
+    "Thanos",
+    "Tony Stark and Bruce Banner",
+    "Nick Fury"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Avengers: Age of Ultron",
+   "q": "Which twins join the story?",
+   "options": [
+    "Wanda and Peter Parker",
+    "Natasha and Clint",
+    "Gamora and Nebula",
+    "Wanda and Pietro Maximoff"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Avengers: Age of Ultron",
+   "q": "Which hero is created at the end of the film?",
+   "options": [
+    "Vision",
+    "Falcon",
+    "Ant-Man",
+    "War Machine"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Avengers: Age of Ultron",
+   "q": "Which Infinity Stone is in Vision's forehead?",
+   "options": [
+    "The Soul Stone",
+    "The Mind Stone",
+    "The Time Stone",
+    "The Power Stone"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Ant-Man",
+   "q": "Who plays Scott Lang?",
+   "options": [
+    "Chris Pratt",
+    "Jeremy Renner",
+    "Ben Affleck",
+    "Paul Rudd"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Ant-Man",
+   "q": "Who created the original Ant-Man suit?",
+   "options": [
+    "Hank Pym",
+    "Tony Stark",
+    "Bruce Banner",
+    "Howard Stark"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Captain America: Civil War",
+   "q": "Who leads the side opposing Iron Man?",
+   "options": [
+    "Thor",
+    "Captain America",
+    "Hulk",
+    "Vision"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Captain America: Civil War",
+   "q": "Which young hero makes his MCU debut in this film?",
+   "options": [
+    "Ant-Man",
+    "Hawkeye",
+    "Spider-Man",
+    "Vision"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Doctor Strange",
+   "q": "What was Stephen Strange's job before magic?",
+   "options": [
+    "Surgeon",
+    "Pilot",
+    "Lawyer",
+    "Soldier"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Doctor Strange",
+   "q": "Which Infinity Stone is kept in the Eye of Agamotto?",
+   "options": [
+    "The Mind Stone",
+    "The Time Stone",
+    "The Soul Stone",
+    "The Space Stone"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Doctor Strange",
+   "q": "Who plays Doctor Strange?",
+   "options": [
+    "Tom Hiddleston",
+    "Paul Bettany",
+    "Benedict Cumberbatch",
+    "Chris Pine"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Doctor Strange",
+   "q": "In which city is Strange's Sanctum Sanctorum?",
+   "options": [
+    "London",
+    "Paris",
+    "Tokyo",
+    "New York"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Black Panther",
+   "q": "What is the name of T'Challa's country?",
+   "options": [
+    "Latveria",
+    "Wakanda",
+    "Sokovia",
+    "Genosha"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Black Panther",
+   "q": "Who plays T'Challa?",
+   "options": [
+    "Michael B. Jordan",
+    "Idris Elba",
+    "Chadwick Boseman",
+    "Anthony Mackie"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Black Panther",
+   "q": "Who is T'Challa's cousin and challenger?",
+   "options": [
+    "Ulysses Klaue",
+    "M'Baku",
+    "Zuri",
+    "Erik Killmonger"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Black Panther",
+   "q": "Which metal is Wakanda rich in?",
+   "options": [
+    "Vibranium",
+    "Gold",
+    "Iron",
+    "Titanium"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Thor: Ragnarok",
+   "q": "Which planet does Thor end up on as a gladiator?",
+   "options": [
+    "Asgard",
+    "Xandar",
+    "Sakaar",
+    "Knowhere"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Thor: Ragnarok",
+   "q": "Who does Thor fight in the arena?",
+   "options": [
+    "Loki",
+    "Hela",
+    "Valkyrie",
+    "The Hulk"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Thor: Ragnarok",
+   "q": "Who is the main villain of Ragnarok?",
+   "options": [
+    "Hela",
+    "Thanos",
+    "Ego",
+    "Malekith"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Thor: Ragnarok",
+   "q": "Which rock creature is played by director Taika Waititi?",
+   "options": [
+    "Groot",
+    "Korg",
+    "Drax",
+    "Surtur"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Avengers: Infinity War",
+   "q": "Who is the main villain?",
+   "options": [
+    "Ultron",
+    "Loki",
+    "Hela",
+    "Thanos"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Avengers: Infinity War",
+   "q": "How many Infinity Stones are there?",
+   "options": [
+    "Six",
+    "Five",
+    "Seven",
+    "Four"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Avengers: Infinity War",
+   "q": "What does Thanos wear on his hand?",
+   "options": [
+    "The Tesseract",
+    "The Infinity Gauntlet",
+    "Mjolnir",
+    "The Orb"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Avengers: Infinity War",
+   "q": "What happens at the end of the film?",
+   "options": [
+    "Thanos is defeated",
+    "Earth is destroyed",
+    "Half of all life turns to dust",
+    "The Hulk wins"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Avengers: Endgame",
+   "q": "Which realm do the Avengers use to travel in time?",
+   "options": [
+    "The Quantum Realm",
+    "The Dark Dimension",
+    "The Mirror Dimension",
+    "The Soul World"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Avengers: Endgame",
+   "q": "Who snaps to defeat Thanos's army?",
+   "options": [
+    "Steve Rogers",
+    "Tony Stark",
+    "Thor",
+    "Hawkeye"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Avengers: Endgame",
+   "q": "Which hero lifts Mjolnir in the final battle?",
+   "options": [
+    "Hawkeye",
+    "Black Widow",
+    "Captain America",
+    "Ant-Man"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Avengers: Endgame",
+   "q": "What is the name of Tony Stark's daughter?",
+   "options": [
+    "Pepper",
+    "Maria",
+    "Natasha",
+    "Morgan"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Avengers: Endgame",
+   "q": "Who receives the shield from Steve Rogers?",
+   "options": [
+    "Bucky Barnes",
+    "Sam Wilson",
+    "Peter Parker",
+    "Scott Lang"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Avengers: Endgame",
+   "q": "Where does Black Widow sacrifice herself?",
+   "options": [
+    "Titan",
+    "Asgard",
+    "Vormir",
+    "Wakanda"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Spider-Man: Homecoming",
+   "q": "What is Peter Parker's aunt called?",
+   "options": [
+    "Rose",
+    "Jane",
+    "Anna",
+    "May"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Spider-Man: Homecoming",
+   "q": "Who is the villain of Homecoming?",
+   "options": [
+    "The Vulture",
+    "Mysterio",
+    "The Green Goblin",
+    "Sandman"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Spider-Man: Homecoming",
+   "q": "Who is Peter's mentor in the MCU?",
+   "options": [
+    "Steve Rogers",
+    "Nick Fury",
+    "Tony Stark",
+    "Bruce Banner"
+   ],
+   "answer": 2
+  },
+  {
+   "show": "Spider-Man: Far From Home",
+   "q": "Who fakes monster attacks with illusions?",
+   "options": [
+    "The Vulture",
+    "Venom",
+    "Electro",
+    "Mysterio"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Captain Marvel",
+   "q": "What is Captain Marvel's real name?",
+   "options": [
+    "Carol Danvers",
+    "Wanda Maximoff",
+    "Natasha Romanoff",
+    "Diana Prince"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Captain Marvel",
+   "q": "Which alien race can shapeshift in the film?",
+   "options": [
+    "The Kree",
+    "The Skrulls",
+    "The Chitauri",
+    "The Asgardians"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Captain Marvel",
+   "q": "What is the name of the cat in Captain Marvel?",
+   "options": [
+    "Mittens",
+    "Tom",
+    "Whiskers",
+    "Goose"
+   ],
+   "answer": 3
+  },
+  {
+   "show": "Shang-Chi and the Legend of the Ten Rings",
+   "q": "How many rings are in the title?",
+   "options": [
+    "Ten",
+    "Five",
+    "Seven",
+    "Twelve"
+   ],
+   "answer": 0
+  },
+  {
+   "show": "Captain America: The Winter Soldier",
+   "q": "What is Bucky Barnes called after Hydra brainwashes him?",
+   "options": [
+    "The Falcon",
+    "The Winter Soldier",
+    "The Iron Patriot",
+    "The Black Knight"
+   ],
+   "answer": 1
+  },
+  {
+   "show": "Captain America: The Winter Soldier",
+   "q": "Which hero flies with a winged suit?",
+   "options": [
+    "Hawkeye",
+    "War Machine",
+    "Falcon",
+    "Vision"
+   ],
+   "answer": 2
+  }
+ ]
+}

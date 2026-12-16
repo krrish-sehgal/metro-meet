@@ -1,0 +1,38 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.prompt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.title {
+  margin: 0;
+  font-size: var(--fs-22);
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--ink);
+}
+.sub {
+  margin: 0;
+  font-size: var(--fs-15);
+  color: var(--muted);
+}
+.reveal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-2) 0;
+}
+.picks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+}
+.picks > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}

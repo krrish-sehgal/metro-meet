@@ -1,0 +1,38 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.row {
+  display: grid;
+  grid-template-columns: 84px 1fr 28px;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.name {
+  font-size: var(--fs-15);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.track {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--hairline);
+  overflow: hidden;
+}
+.fill,
+.fillB {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 300ms var(--ease-out);
+}
+.fill { background: var(--line); }
+.fillB { background: var(--ink); }
+.num {
+  font-family: var(--font-display), monospace;
+  font-size: var(--fs-22);
+  font-weight: 700;
+  text-align: right;
+}

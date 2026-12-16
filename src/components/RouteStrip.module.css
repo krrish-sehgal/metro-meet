@@ -1,0 +1,75 @@
+.scroller {
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(var(--sp-4) * -1);
+  padding: 0 var(--sp-4);
+}
+.scroller::-webkit-scrollbar { display: none; }
+.track {
+  position: relative;
+  display: flex;
+  width: max-content;
+  padding: var(--sp-2) 0;
+}
+/* the rail the dots sit on */
+.track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 19px;
+  height: 3px;
+  background: var(--led-off);
+}
+.stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  width: 88px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: default;
+}
+button.stop { cursor: pointer; }
+.dot {
+  width: 14px;
+  height: 14px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--led-off);
+  border: 2px solid var(--glass);
+  transition: background-color 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.lit {
+  background: var(--led);
+  box-shadow: 0 0 8px rgba(255, 176, 0, 0.7);
+}
+.cur {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  background: var(--led);
+  border-color: var(--line, #fff);
+  box-shadow: 0 0 0 3px var(--glass), 0 0 12px rgba(255, 176, 0, 0.9);
+}
+.name {
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: var(--fs-13);
+  line-height: 1.2;
+  text-align: center;
+  color: var(--led);
+  opacity: 0.75;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  padding: 0 2px;
+}
+.curName {
+  opacity: 1;
+  font-weight: 700;
+}

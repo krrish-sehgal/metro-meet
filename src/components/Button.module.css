@@ -1,0 +1,53 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 var(--sp-5);
+  border-radius: var(--r-button);
+  border: 2px solid transparent;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: var(--fs-17);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+.full {
+  display: flex;
+  width: 100%;
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.primary {
+  background: var(--line);
+  color: var(--line-ink);
+}
+.secondary {
+  background: var(--panel);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.quiet {
+  background: transparent;
+  color: var(--ink);
+  min-height: 48px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (hover: hover) {
+  .secondary:hover:not(:disabled) {
+    background: #f3f5f7;
+  }
+}
+/* the line colour can be pale (yellow, pink): keep a visible edge on primary */
+.primary {
+  border-color: rgba(20, 24, 31, 0.85);
+}

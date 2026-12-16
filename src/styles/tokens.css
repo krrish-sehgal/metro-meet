@@ -1,0 +1,38 @@
+:root {
+  --steel: #e6e9ec;
+  --panel: #ffffff;
+  --ink: #14181f;
+  --muted: #5b6472;
+  --hairline: #d3d8de;
+  --glass: #1b2330;
+  --led: #ffb000;
+  --led-off: #2e3848;
+
+  --line: var(--ink);
+  --line-ink: #ffffff;
+
+  --fs-13: 13px;
+  --fs-15: 15px;
+  --fs-17: 17px;
+  --fs-22: 22px;
+  --fs-30: 30px;
+  --fs-44: 44px;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  --r-panel: 6px;
+  --r-card: 14px;
+  --r-button: 14px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
