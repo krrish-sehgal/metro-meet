@@ -35,6 +35,7 @@ export function initAnalytics(): void {
       capture_pageview: false,
       capture_pageleave: false,
       disable_session_recording: true,
+      disable_surveys: true,
       persistence: 'memory',
     });
     ready = true;
