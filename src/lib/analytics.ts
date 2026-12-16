@@ -33,8 +33,10 @@ export function initAnalytics(): void {
       api_host: HOST,
       bootstrap: { distinctID: getVisitorId() },
       autocapture: false,
-      capture_pageview: false,
-      capture_pageleave: false,
+      // Page views feed PostHog's built-in web analytics and active-user counts.
+      // Autocapture stays off: clicked elements can contain text people typed in games.
+      capture_pageview: 'history_change',
+      capture_pageleave: true,
       disable_session_recording: true,
       disable_surveys: true,
       persistence: 'memory',
