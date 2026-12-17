@@ -71,3 +71,14 @@
     transition: none;
   }
 }
+
+@media (min-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .tile:not(:disabled):not(.selected):hover {
+    border-color: var(--ink);
+  }
+}

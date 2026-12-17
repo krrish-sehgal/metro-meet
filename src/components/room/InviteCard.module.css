@@ -11,7 +11,7 @@
   justify-content: center;
 }
 .qr {
-  width: min(100%, 260px);
+  width: min(100%, 300px);
   aspect-ratio: 1;
 }
 .qr svg {
@@ -23,9 +23,28 @@
 .hint {
   color: var(--muted);
 }
+.actions {
+  display: flex;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+.copied {
+  min-height: 20px;
+  margin-top: calc(var(--sp-2) * -1);
+  color: var(--muted);
+  font-size: var(--fs-15);
+}
+.codeBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--panel);
+  border-radius: var(--r-card);
+}
 .code {
   font-family: var(--font-display), monospace;
-  font-size: var(--fs-44);
+  font-size: var(--fs-30);
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1;

@@ -34,7 +34,7 @@ export function Picker({
 
   const choose = (id: string) => {
     if (!canChoose) return;
-    blip('tap');
+    blip('select');
     dispatch({ type: 'pick_game', gameId: id });
   };
 

@@ -1,5 +1,8 @@
+'use client';
+
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { blip } from '@/lib/sound';
 import s from './Button.module.css';
 
 export interface ButtonProps {
@@ -21,16 +24,20 @@ export function Button({
   full = true,
   children,
 }: ButtonProps) {
+  const click = () => {
+    blip('tap');
+    onClick?.();
+  };
   const cls = [s.btn, s[variant], full ? s.full : ''].join(' ');
   if (href && !disabled) {
     return (
-      <Link href={href} className={cls} onClick={onClick}>
+      <Link href={href} className={cls} onClick={click}>
         {children}
       </Link>
     );
   }
   return (
-    <button type={type} className={cls} onClick={onClick} disabled={disabled}>
+    <button type={type} className={cls} onClick={click} disabled={disabled}>
       {children}
     </button>
   );

@@ -4,6 +4,7 @@
   gap: var(--sp-4);
   width: 100%;
   max-width: 480px;
+  --frame-w: 480px;
   min-height: 100dvh;
   margin: 0 auto;
   padding: calc(var(--sp-4) + var(--safe-top)) calc(var(--sp-4) + var(--safe-right)) 0
@@ -12,8 +13,7 @@
 .header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-3);
+  gap: var(--sp-2);
   min-height: 48px;
 }
 .title {
@@ -28,6 +28,7 @@
 }
 
 .heading {
+  flex: 1;
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
@@ -39,4 +40,26 @@
   font-family: var(--font-body), system-ui, sans-serif;
   font-size: var(--fs-15);
   color: var(--muted);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  flex: none;
+}
+
+@media (min-width: 720px) {
+  .screen {
+    max-width: 560px;
+    --frame-w: 560px;
+    padding-top: calc(var(--sp-6) + var(--safe-top));
+    padding-bottom: var(--sp-6);
+  }
+}
+@media (min-width: 1024px) {
+  .screen[data-wide] {
+    max-width: 1040px;
+    --frame-w: 1040px;
+  }
 }

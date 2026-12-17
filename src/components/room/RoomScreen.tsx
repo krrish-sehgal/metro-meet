@@ -5,7 +5,9 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { BottomBar } from '@/components/BottomBar';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
+import { IconButton } from '@/components/IconButton';
 import { Screen } from '@/components/Screen';
+import { SoundToggle } from '@/components/SoundToggle';
 import { gameById } from '@/games/registry';
 import type { Seat } from '@/games/types';
 import { track } from '@/lib/analytics';
@@ -14,13 +16,15 @@ import { useChat } from '@/lib/room/useChat';
 import type { LineId } from '@/lib/lines';
 import { getLine } from '@/lib/prefs';
 import type { RoomAction } from '@/lib/room/types';
+import { blip } from '@/lib/sound';
 import { isDemoTransport } from '@/lib/transport';
 import { ChatSheet } from './Chat';
 import { ChatDock } from './ChatDock';
 import { EndScreen } from './EndScreen';
-import { MenuSheet } from './MenuSheet';
+import { LeaveDialog } from './LeaveDialog';
 import { Picker } from './Picker';
 import { PlayFrame } from './PlayFrame';
+import { ReportSheet } from './ReportSheet';
 import r from './room.module.css';
 
 export interface RoomScreenProps {
@@ -39,7 +43,8 @@ export interface RoomScreenProps {
 export function RoomScreen({ code, seat, mode, lineId, endExtra, lobby, onLeave }: RoomScreenProps) {
   const router = useRouter();
   const { room, status, peers, peerVids, dispatch, goLocal, local, sendChat, onChat } = useRoom({ code, seat, mode });
-  const [menu, setMenu] = useState(false);
+  const [report, setReport] = useState(false);
+  const [leaveAsk, setLeaveAsk] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const chatSrc = useMemo(() => ({ sendChat, onChat }), [sendChat, onChat]);
   const chat = useChat(chatSrc, !local, chatOpen);
@@ -50,9 +55,29 @@ export function RoomScreen({ code, seat, mode, lineId, endExtra, lobby, onLeave 
   const [lostLong, setLostLong] = useState(false);
   const [hostMissing, setHostMissing] = useState(false);
 
+  const others = !local && peers > 0;
+  const inGame = room.phase === 'playing';
+  const needsConfirm = others || inGame;
+
+  // Sounds: only on the event, never per render.
+  const snd = useRef({ peers: 0, start: 0, phase: room.phase });
+  useEffect(() => {
+    if (peers > 0 && snd.current.peers === 0) blip('join');
+    snd.current.peers = peers;
+  }, [peers]);
+  useEffect(() => {
+    if (room.startCount > snd.current.start) blip('start');
+    snd.current.start = room.startCount;
+  }, [room.startCount]);
+  useEffect(() => {
+    if (snd.current.phase === 'playing' && room.phase === 'ended') blip(room.endReason === 'over' ? 'win' : 'reveal');
+    snd.current.phase = room.phase;
+  }, [room.phase, room.endReason]);
+
   const effSeat: Seat = local ? 'a' : seat;
   const canChoose = effSeat === 'a';
   const leave = () => (onLeave ? onLeave() : router.push('/'));
+  const requestLeave = () => (needsConfirm ? setLeaveAsk(true) : leave());
 
   const lineRef = useRef<string>(lineId ?? 'none');
   const modeName = local ? 'one_phone' : lineId ? 'same_line' : 'side_by_side';
@@ -170,11 +195,18 @@ export function RoomScreen({ code, seat, mode, lineId, endExtra, lobby, onLeave 
   return (
     <Screen
       title={title}
+      back={{ label: 'Leave', onClick: requestLeave }}
       right={
         <div className={r.headerActions}>
-          <Button variant="quiet" full={false} onClick={() => setMenu(true)}>
-            Menu
-          </Button>
+          {others && (
+            <IconButton label="Report this person" onClick={() => setReport(true)}>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 21V4" />
+                <path d="M5 4h11l-2 4 2 4H5" />
+              </svg>
+            </IconButton>
+          )}
+          <SoundToggle />
         </div>
       }
     >
@@ -186,8 +218,8 @@ export function RoomScreen({ code, seat, mode, lineId, endExtra, lobby, onLeave 
         </Card>
       )}
       {body}
-      {!local && <div className={r.spacer} aria-hidden="true" />}
-      {!local && (
+      {others && <div className={r.spacer} aria-hidden="true" />}
+      {others && (
         <>
           <ChatDock
             bubbles={chat.bubbles}
@@ -205,20 +237,20 @@ export function RoomScreen({ code, seat, mode, lineId, endExtra, lobby, onLeave 
               peerVids[0]
                 ? () => {
                     setChatOpen(false);
-                    setMenu(true);
+                    setReport(true);
                   }
                 : undefined
             }
           />
         </>
       )}
-      <MenuSheet
-        open={menu}
-        onClose={() => setMenu(false)}
-        code={code}
-        reportedVid={local ? undefined : peerVids[0]}
+      <ReportSheet open={report} onClose={() => setReport(false)} code={code} reportedVid={local ? undefined : peerVids[0]} />
+      <LeaveDialog
+        open={leaveAsk}
+        title={inGame ? 'Leave the game?' : 'Leave this room?'}
+        onStay={() => setLeaveAsk(false)}
         onLeave={() => {
-          setMenu(false);
+          setLeaveAsk(false);
           leave();
         }}
       />

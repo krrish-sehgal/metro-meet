@@ -73,3 +73,58 @@ button.stop { cursor: pointer; }
   opacity: 1;
   font-weight: 700;
 }
+
+.wrap {
+  position: relative;
+}
+.scroller[data-drag] {
+  cursor: grabbing;
+  user-select: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .scroller {
+    cursor: grab;
+  }
+}
+.arrow {
+  display: none;
+}
+@media (min-width: 720px) {
+  .arrow {
+    position: absolute;
+    top: 6px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 2px solid var(--led-off);
+    border-radius: 8px;
+    background: var(--glass);
+    color: var(--led);
+    cursor: pointer;
+    transition-property: scale, border-color;
+    transition-duration: 140ms;
+    transition-timing-function: var(--ease-out);
+  }
+  .arrow:active {
+    scale: 0.96;
+  }
+  .arrow svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .prev { left: 0; }
+  .next { right: 0; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .arrow:hover {
+    border-color: var(--led);
+  }
+}

@@ -39,6 +39,74 @@ export function RouteStrip({ line, byStation, current, animate, onPick }: RouteS
     return () => clearInterval(t);
   }, [animate, n, line.id]);
 
+  // desktop: wheel scrolls sideways, mouse drag pans, clicks after a drag are swallowed
+  useEffect(() => {
+    const sc = scrollerRef.current;
+    if (!sc) return;
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const max = sc.scrollWidth - sc.clientWidth;
+      if (max <= 0) return;
+      const next = sc.scrollLeft + e.deltaY;
+      if ((e.deltaY < 0 && sc.scrollLeft <= 0) || (e.deltaY > 0 && sc.scrollLeft >= max)) return;
+      e.preventDefault();
+      sc.scrollLeft = Math.max(0, Math.min(max, next));
+    };
+    let startX = 0;
+    let startLeft = 0;
+    let dragging = false;
+    let moved = false;
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragging = true;
+      moved = false;
+      startX = e.clientX;
+      startLeft = sc.scrollLeft;
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 4) {
+        moved = true;
+        sc.setPointerCapture?.(e.pointerId);
+        sc.dataset.drag = '';
+      }
+      if (moved) sc.scrollLeft = startLeft - dx;
+    };
+    const onUp = () => {
+      dragging = false;
+      delete sc.dataset.drag;
+    };
+    const onClickCapture = (e: MouseEvent) => {
+      if (moved) {
+        e.stopPropagation();
+        e.preventDefault();
+        moved = false;
+      }
+    };
+    sc.addEventListener('wheel', onWheel, { passive: false });
+    sc.addEventListener('pointerdown', onDown);
+    sc.addEventListener('pointermove', onMove);
+    sc.addEventListener('pointerup', onUp);
+    sc.addEventListener('pointercancel', onUp);
+    sc.addEventListener('click', onClickCapture, true);
+    return () => {
+      sc.removeEventListener('wheel', onWheel);
+      sc.removeEventListener('pointerdown', onDown);
+      sc.removeEventListener('pointermove', onMove);
+      sc.removeEventListener('pointerup', onUp);
+      sc.removeEventListener('pointercancel', onUp);
+      sc.removeEventListener('click', onClickCapture, true);
+    };
+  }, []);
+
+  const nudge = (dir: -1 | 1) => {
+    const sc = scrollerRef.current;
+    if (!sc) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    sc.scrollBy({ left: dir * sc.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' });
+  };
+
   useEffect(() => {
     // centre the current station without scrolling the page itself
     const sc = scrollerRef.current;
@@ -52,7 +120,14 @@ export function RouteStrip({ line, byStation, current, animate, onPick }: RouteS
   }, [current, line.id]);
 
   return (
-    <div ref={scrollerRef} className={s.scroller} role="list" aria-label={`${line.name} stations`}>
+    <div className={s.wrap}>
+      <button type="button" className={[s.arrow, s.prev].join(' ')} aria-label="Scroll stations left" onClick={() => nudge(-1)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button type="button" className={[s.arrow, s.next].join(' ')} aria-label="Scroll stations right" onClick={() => nudge(1)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    <div ref={scrollerRef} className={s.scroller} role="list" tabIndex={0} aria-label={`${line.name} stations`}>
       <div className={s.track}>
         {line.stations.map((name, idx) => {
           const count = byStation?.[idx] ?? 0;
@@ -93,6 +168,7 @@ export function RouteStrip({ line, byStation, current, animate, onPick }: RouteS
           );
         })}
       </div>
+    </div>
     </div>
   );
 }

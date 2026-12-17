@@ -1,6 +1,7 @@
 'use client';
 
 import { useId } from 'react';
+import { blip } from '@/lib/sound';
 import s from './ModePicker.module.css';
 
 export type PlayMode = 'host' | 'line' | 'solo';
@@ -35,7 +36,10 @@ export function ModePicker({ value, onChange, disabled }: ModePickerProps) {
               value={m.id}
               checked={on}
               disabled={!!off}
-              onChange={() => onChange(m.id)}
+              onChange={() => {
+                blip('select');
+                onChange(m.id);
+              }}
             />
             <span className={s.text}>
               <span className={s.label}>{m.label}</span>

@@ -1,3 +1,6 @@
+'use client';
+
+import { blip } from '@/lib/sound';
 import s from './ChoiceGrid.module.css';
 
 export interface ChoiceGridProps {
@@ -18,7 +21,10 @@ export function ChoiceGrid({ options, selected, onPick, columns = 1, disabled }:
           className={[s.opt, selected === o.id ? s.sel : ''].join(' ')}
           aria-pressed={selected === o.id}
           disabled={disabled}
-          onClick={() => onPick(o.id)}
+          onClick={() => {
+            blip('select');
+            onPick(o.id);
+          }}
         >
           <span className={s.label}>{o.label}</span>
           {o.hint && <span className={s.hint}>{o.hint}</span>}

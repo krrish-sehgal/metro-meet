@@ -16,6 +16,9 @@ import { PassPhone } from '@/components/PassPhone';
 import { RouteStrip } from '@/components/RouteStrip';
 import { ScoreBar } from '@/components/ScoreBar';
 import { Screen } from '@/components/Screen';
+import { SoundToggle } from '@/components/SoundToggle';
+import { IconButton } from '@/components/IconButton';
+import { JoinCodeForm } from '@/components/JoinCodeForm';
 import { Sheet } from '@/components/Sheet';
 import { Timer } from '@/components/Timer';
 import { LINES } from '@/lib/lines';
@@ -77,6 +80,17 @@ export default function Dev() {
         <h2>Mode picker</h2>
         <ModePicker value={mode} onChange={setMode} />
         <ModePicker value="host" onChange={() => {}} disabled={{ line: 'Pick a line first' }} />
+      </section>
+
+      <section className={s.block}>
+        <h2>Sound, icon button, join code</h2>
+        <div className={s.row}>
+          <SoundToggle />
+          <IconButton label="Sample" onClick={() => {}}>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+          </IconButton>
+        </div>
+        <JoinCodeForm />
       </section>
 
       <section className={s.block}>

@@ -11,6 +11,7 @@ import { LedText } from '@/components/LedText';
 import { LedTicker } from '@/components/LedTicker';
 import { LineBadge } from '@/components/LineBadge';
 import { RouteStrip } from '@/components/RouteStrip';
+import { SoundToggle } from '@/components/SoundToggle';
 import { Screen } from '@/components/Screen';
 import { track } from '@/lib/analytics';
 import { LINES, getLine as findLine, type LineId } from '@/lib/lines';
@@ -125,7 +126,11 @@ export default function Home() {
     const firstScreen = !line;
     const choiceName = choices ? findLine(choices[0].lineId)?.stations[choices[0].station] : null;
     return (
-      <Screen title={firstScreen ? 'Metro Meet' : 'Which line are you on?'} tagline={firstScreen ? "Don't be a stranger" : undefined}>
+      <Screen
+        title={firstScreen ? 'Metro Meet' : 'Which line are you on?'}
+        tagline={firstScreen ? "Don't be a stranger" : undefined}
+        right={<SoundToggle />}
+      >
         {firstScreen && <h2 className={s.ask}>Which line are you on?</h2>}
         <div className={s.find}>
           <Button onClick={findMyLine} disabled={finding}>
@@ -197,7 +202,9 @@ export default function Home() {
   else if (following && auto.station === null) geoNote = 'Not near a station on this line';
 
   return (
-    <Screen title="Metro Meet" tagline="Don't be a stranger">
+    <Screen title="Metro Meet" tagline="Don't be a stranger" right={<SoundToggle />} wide>
+      <div className={s.cols}>
+      <div className={s.left}>
       <DisplayPanel label={line ? `${line.name} route` : 'Metro Meet board'}>
         <div className={s.hero}>
           <LedText size="md">{line ? line.name : 'Metro Meet'}</LedText>
@@ -240,6 +247,8 @@ export default function Home() {
           <p className={s.note}>Your location stays on this phone. Only the station is shared.</p>
         </div>
       )}
+      </div>
+      <div className={s.right}>
       <ModePicker
         value={effectiveMode}
         onChange={changeMode}
@@ -247,7 +256,12 @@ export default function Home() {
       />
       <BottomBar>
         <Button href={href}>Play</Button>
+        <Button variant="quiet" href="/join">
+          Have a code? Join a game
+        </Button>
       </BottomBar>
+      </div>
+      </div>
     </Screen>
   );
 }

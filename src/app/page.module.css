@@ -96,3 +96,54 @@
   font-size: var(--fs-15);
   color: var(--muted);
 }
+
+.cols,
+.left,
+.right {
+  display: contents;
+}
+.lineBtn:focus-visible {
+  border-radius: 999px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lineBtn:hover {
+    transform: scale(1.03);
+  }
+  .switch:hover {
+    border-color: var(--ink);
+  }
+}
+.lineBtn {
+  transition-property: transform;
+  transition-duration: 140ms;
+}
+.lineBtn:active {
+  transform: scale(0.96);
+}
+.switch {
+  transition-property: border-color;
+  transition-duration: 140ms;
+}
+@media (min-width: 720px) {
+  .lines {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-self: stretch;
+    justify-items: start;
+  }
+}
+@media (min-width: 1024px) {
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-6);
+    align-items: start;
+  }
+  .left,
+  .right {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    min-width: 0;
+  }
+}

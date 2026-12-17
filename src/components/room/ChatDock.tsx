@@ -7,17 +7,32 @@ import s from './ChatDock.module.css';
 const QUICK = ['Hi', 'Nice one', 'Haha', 'Good game', 'Your turn', 'Where are you?'];
 const GAP = 16;
 
-/** Lifts the dock above a sticky BottomBar when one is on screen. */
-function useBarOffset(): number {
-  const [off, setOff] = useState(0);
+const WIDE = 720;
+
+/**
+ * Where the dock goes. On phones: above a sticky BottomBar if there is one.
+ * At 720px and up the BottomBar is not sticky, and the app is a centred frame,
+ * so the dock hugs the frame's right edge instead of the window's.
+ */
+function useDockPlace(): { bar: number; right: number | null } {
+  const [place, setPlace] = useState<{ bar: number; right: number | null }>({ bar: 0, right: null });
   useEffect(() => {
     let raf = 0;
     const measure = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const bar = document.querySelector('[class*="BottomBar"]');
-        const next = bar ? Math.max(0, Math.round(window.innerHeight - bar.getBoundingClientRect().top)) : 0;
-        setOff((cur) => (cur === next ? cur : next));
+        const wide = window.innerWidth >= WIDE;
+        let bar = 0;
+        if (!wide) {
+          const el = document.querySelector('[class*="BottomBar"]');
+          if (el) bar = Math.max(0, Math.round(window.innerHeight - el.getBoundingClientRect().top));
+        }
+        let right: number | null = null;
+        if (wide) {
+          const frame = document.querySelector('[data-frame]');
+          if (frame) right = Math.max(GAP, Math.round(window.innerWidth - frame.getBoundingClientRect().right + GAP));
+        }
+        setPlace((cur) => (cur.bar === bar && cur.right === right ? cur : { bar, right }));
       });
     };
     measure();
@@ -32,7 +47,7 @@ function useBarOffset(): number {
       window.removeEventListener('scroll', measure);
     };
   }, []);
-  return off;
+  return place;
 }
 
 export function ChatDock({
@@ -52,7 +67,7 @@ export function ChatDock({
   const [text, setText] = useState('');
   const btnRef = useRef<HTMLButtonElement>(null);
   const firstRef = useRef<HTMLButtonElement>(null);
-  const bar = useBarOffset();
+  const { bar, right } = useDockPlace();
   const bottom = `calc(${bar + (bar ? 12 : GAP)}px + env(safe-area-inset-bottom, 0px) * ${bar ? 0 : 1})`;
 
   const close = () => {
@@ -74,7 +89,7 @@ export function ChatDock({
   }, [open]);
 
   return (
-    <div className={s.dock} style={{ bottom }}>
+    <div className={s.dock} style={{ bottom, ...(right != null ? { right } : {}) }}>
       <div className={s.bubbles} aria-live="polite">
         {bubbles.map((b) => (
           <button key={b.id} type="button" className={[s.bubble, b.mine ? s.mine : ''].join(' ')} onClick={onOpenFull}>

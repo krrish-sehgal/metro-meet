@@ -13,14 +13,16 @@
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out);
+  transition-property: transform, background-color, filter;
+  transition-duration: 140ms;
+  transition-timing-function: var(--ease-out);
 }
 .full {
   display: flex;
   width: 100%;
 }
 .btn:active:not(:disabled) {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 .btn:disabled {
   opacity: 0.4;
@@ -36,15 +38,22 @@
   border-color: var(--ink);
 }
 .quiet {
+  border-radius: var(--r-button);
   background: transparent;
   color: var(--ink);
   min-height: 48px;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .secondary:hover:not(:disabled) {
     background: #f3f5f7;
+  }
+  .primary:hover:not(:disabled) {
+    filter: brightness(0.92);
+  }
+  .quiet:hover:not(:disabled) {
+    background: rgba(20, 24, 31, 0.07);
   }
 }
 /* the line colour can be pale (yellow, pink): keep a visible edge on primary */

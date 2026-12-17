@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { blip } from '@/lib/sound';
 
 export interface ChatMessage {
   id: string;
@@ -64,6 +65,7 @@ export function useChat(src: Source, enabled: boolean, sheetOpen: boolean) {
       if (!add({ id, text: clean, mine: false })) return;
       if (!openRef.current) {
         setUnreadCount((n) => n + 1);
+        blip('message');
         flash({ id, text: clean, mine: false });
       }
     });

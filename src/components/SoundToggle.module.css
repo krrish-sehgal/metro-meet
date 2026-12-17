@@ -1,0 +1,50 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition-property: scale, background-color;
+  transition-duration: 140ms;
+  transition-timing-function: var(--ease-out);
+}
+.btn:active {
+  scale: 0.96;
+}
+.btn svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.waves,
+.mute {
+  opacity: 0;
+  scale: 0.25;
+  filter: blur(4px);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition-property: opacity, scale, filter;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+.show {
+  opacity: 1;
+  scale: 1;
+  filter: blur(0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background: rgba(20, 24, 31, 0.07);
+  }
+}

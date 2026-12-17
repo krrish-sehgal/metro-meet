@@ -18,10 +18,12 @@
   border: 2px solid var(--hairline);
   border-radius: var(--r-button);
   cursor: pointer;
-  transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out);
+  transition-property: transform, background-color, border-color;
+  transition-duration: 140ms;
+  transition-timing-function: var(--ease-out);
 }
 .row:active:not(.off) {
-  transform: scale(0.98);
+  transform: scale(0.96);
 }
 .row:focus-within {
   outline: 3px solid var(--ink);
@@ -73,4 +75,10 @@
 .off {
   opacity: 0.55;
   cursor: not-allowed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row:hover:not(.on):not(.off) {
+    border-color: var(--ink);
+  }
 }
