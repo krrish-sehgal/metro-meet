@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import coords from '@/content/station-coords.json';
 import { LINES, getLine } from '@/lib/lines';
-import { nearestStation } from '@/lib/geo';
+import { nearestAcrossLines, nearestStation } from '@/lib/geo';
 
 const at = (line: string, name: string) => {
   const i = getLine(line)!.stations.indexOf(name);
@@ -36,5 +36,21 @@ describe('nearestStation', () => {
   it('returns null far away', () => {
     expect(nearestStation('yellow', 19.07, 72.87)).toBeNull();
     expect(nearestStation('yellow', 28.7, 77.5, 0.5)).toBeNull();
+  });
+});
+
+describe('nearestAcrossLines', () => {
+  it('returns both lines at Rajiv Chowk', () => {
+    const { c } = at('yellow', 'Rajiv Chowk');
+    const ids = nearestAcrossLines(c[0], c[1]).map((h) => h.lineId).sort();
+    expect(ids).toEqual(['blue', 'yellow']);
+  });
+  it('returns yellow and magenta at Hauz Khas', () => {
+    const { c } = at('yellow', 'Hauz Khas');
+    const ids = nearestAcrossLines(c[0], c[1]).map((h) => h.lineId).sort();
+    expect(ids).toEqual(['magenta', 'yellow']);
+  });
+  it('returns nothing far away', () => {
+    expect(nearestAcrossLines(19.07, 72.87)).toEqual([]);
   });
 });

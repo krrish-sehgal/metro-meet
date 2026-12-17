@@ -36,6 +36,49 @@ export function nearestStation(lineId: LineId, lat: number, lng: number, maxKm =
   return best !== null && bestD <= maxKm ? best : null;
 }
 
+export interface LineHit { lineId: LineId; station: number; km: number }
+
+/**
+ * Nearest station on every line within maxKm. Only stations within 300 m of the closest
+ * one are kept, so an interchange returns each of its lines and nothing else. Sorted by distance.
+ */
+export function nearestAcrossLines(lat: number, lng: number, maxKm = 1.5): LineHit[] {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return [];
+  const hits: (LineHit & { c: [number, number] })[] = [];
+  for (const [lineId, arr] of Object.entries(COORDS)) {
+    let best = -1;
+    let bestD = Infinity;
+    arr.forEach((c, i) => {
+      if (!c) return;
+      const d = haversineKm(lat, lng, c[0], c[1]);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    if (best >= 0 && bestD <= maxKm) hits.push({ lineId: lineId as LineId, station: best, km: bestD, c: arr[best]! });
+  }
+  hits.sort((a, b) => a.km - b.km);
+  if (!hits.length) return [];
+  const top = hits[0].c;
+  return hits
+    .filter((h) => haversineKm(top[0], top[1], h.c[0], h.c[1]) <= 0.3)
+    .map(({ lineId, station, km }) => ({ lineId, station, km }));
+}
+
+export type LocateResult =
+  | { ok: true; lat: number; lng: number }
+  | { ok: false; reason: 'denied' | 'unavailable' | 'timeout' };
+
+/** One-shot position lookup. Coordinates are returned to the caller only to be matched, never stored or sent. */
+export function locateOnce(): Promise<LocateResult> {
+  return new Promise((resolve) => {
+    if (!hasGeo()) return resolve({ ok: false, reason: 'unavailable' });
+    navigator.geolocation.getCurrentPosition(
+      (p) => resolve({ ok: true, lat: p.coords.latitude, lng: p.coords.longitude }),
+      (e) => resolve({ ok: false, reason: e.code === 1 ? 'denied' : e.code === 3 ? 'timeout' : 'unavailable' }),
+      { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 },
+    );
+  });
+}
+
 export type AutoStationStatus = 'off' | 'asking' | 'on' | 'denied' | 'unavailable';
 
 export interface AutoStation {

@@ -26,3 +26,17 @@
 .titleLong {
   font-size: var(--fs-22);
 }
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: var(--sp-3);
+  row-gap: 2px;
+  min-width: 0;
+}
+.tagline {
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: var(--fs-15);
+  color: var(--muted);
+}

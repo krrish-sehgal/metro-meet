@@ -83,13 +83,3 @@ export function ChatSheet(props: {
     </Sheet>
   );
 }
-
-export function ChatToast({ text, onOpen }: { text: string | null; onOpen(): void }) {
-  if (!text) return null;
-  return (
-    <button type="button" className={s.toast} onClick={onOpen} role="status">
-      <span className={s.who}>Them</span>
-      <span className={s.toastText}>{text}</span>
-    </button>
-  );
-}

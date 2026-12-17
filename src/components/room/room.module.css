@@ -63,3 +63,12 @@
   background: var(--line, var(--ink));
   border: 2px solid var(--panel);
 }
+
+.spacer {
+  flex: none;
+  height: 72px;
+}
+/* A sticky BottomBar already clears the dock, so no spacer is needed then. */
+:global(main):has([class*='BottomBar']) .spacer {
+  display: none;
+}

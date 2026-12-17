@@ -15,7 +15,8 @@ import type { LineId } from '@/lib/lines';
 import { getLine } from '@/lib/prefs';
 import type { RoomAction } from '@/lib/room/types';
 import { isDemoTransport } from '@/lib/transport';
-import { ChatSheet, ChatToast } from './Chat';
+import { ChatSheet } from './Chat';
+import { ChatDock } from './ChatDock';
 import { EndScreen } from './EndScreen';
 import { MenuSheet } from './MenuSheet';
 import { Picker } from './Picker';
@@ -42,6 +43,10 @@ export function RoomScreen({ code, seat, mode, lineId, endExtra, lobby, onLeave 
   const [chatOpen, setChatOpen] = useState(false);
   const chatSrc = useMemo(() => ({ sendChat, onChat }), [sendChat, onChat]);
   const chat = useChat(chatSrc, !local, chatOpen);
+  const openChat = () => {
+    setChatOpen(true);
+    track('chat_opened', { room_id: code });
+  };
   const [lostLong, setLostLong] = useState(false);
   const [hostMissing, setHostMissing] = useState(false);
 
@@ -167,19 +172,6 @@ export function RoomScreen({ code, seat, mode, lineId, endExtra, lobby, onLeave 
       title={title}
       right={
         <div className={r.headerActions}>
-          {!local && (
-            <Button
-              variant="quiet"
-              full={false}
-              onClick={() => {
-                setChatOpen(true);
-                track('chat_opened', { room_id: code });
-              }}
-            >
-              Chat
-              {chat.unread && <span className={r.dot} role="img" aria-label="New message" />}
-            </Button>
-          )}
           <Button variant="quiet" full={false} onClick={() => setMenu(true)}>
             Menu
           </Button>
@@ -194,14 +186,15 @@ export function RoomScreen({ code, seat, mode, lineId, endExtra, lobby, onLeave 
         </Card>
       )}
       {body}
+      {!local && <div className={r.spacer} aria-hidden="true" />}
       {!local && (
         <>
-          <ChatToast
-            text={chatOpen ? null : chat.preview}
-            onOpen={() => {
-              setChatOpen(true);
-              track('chat_opened', { room_id: code });
-            }}
+          <ChatDock
+            bubbles={chat.bubbles}
+            unreadCount={chat.unreadCount}
+            onQuick={(text) => chat.send(text, true)}
+            onText={(text) => chat.send(text)}
+            onOpenFull={openChat}
           />
           <ChatSheet
             open={chatOpen}

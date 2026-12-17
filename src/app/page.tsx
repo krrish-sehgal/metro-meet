@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/Button';
 import { BottomBar } from '@/components/BottomBar';
-import { Card } from '@/components/Card';
 import { Mascot } from '@/components/Mascot';
 import { ModePicker, type PlayMode } from '@/components/ModePicker';
 import { DisplayPanel } from '@/components/DisplayPanel';
@@ -16,15 +15,15 @@ import { Screen } from '@/components/Screen';
 import { track } from '@/lib/analytics';
 import { LINES, getLine as findLine, type LineId } from '@/lib/lines';
 import { useLinePresence } from '@/lib/presence';
-import { useAutoStation } from '@/lib/geo';
+import { locateOnce, nearestAcrossLines, useAutoStation, type LineHit } from '@/lib/geo';
 import {
   applyLineTheme,
   getLine,
   getMode,
   getStation,
-  isAdult,
+  isFirstVisit,
   isLineSkipped,
-  setAdult,
+  markSeen,
   setLine,
   setLineSkipped,
   setMode as saveMode,
@@ -34,7 +33,10 @@ import s from './page.module.css';
 
 export default function Home() {
   const [ready, setReady] = useState(false);
-  const [adult, setAdultState] = useState(false);
+  const [finding, setFinding] = useState(false);
+  const [findMsg, setFindMsg] = useState<string | null>(null);
+  const [choices, setChoices] = useState<LineHit[] | null>(null);
+  const [justAt, setJustAt] = useState<number | null>(null);
   const [lineId, setLineId] = useState<LineId | null>(null);
   const [picking, setPicking] = useState(false);
   const [skipped, setSkipped] = useState(false);
@@ -42,9 +44,8 @@ export default function Home() {
   const [manual, setManual] = useState<number | null>(null);
 
   useEffect(() => {
-    const a = isAdult();
+    const first = isFirstVisit();
     const l = getLine();
-    setAdultState(a);
     setLineId(l);
     setSkipped(isLineSkipped());
     setModeState(getMode());
@@ -52,9 +53,10 @@ export default function Home() {
     applyLineTheme(l);
     setReady(true);
     track('site_opened', {
-      first_visit: !a,
+      first_visit: first,
       referrer: document.referrer ? new URL(document.referrer).hostname : '',
     });
+    markSeen();
   }, []);
 
   const line = findLine(lineId);
@@ -63,13 +65,40 @@ export default function Home() {
   const current = following && auto.station !== null ? auto.station : manual ?? undefined;
   const presence = useLinePresence(line?.id ?? null, { station: current });
 
-  function pick(id: LineId) {
+  function pick(id: LineId, via: 'location' | 'manual' = 'manual', station?: number) {
     setLine(id);
     setLineId(id);
     setSkipped(false);
-    setManual(null);
+    setManual(station ?? null);
+    setStation(station ?? null);
     setPicking(false);
-    track('line_picked', { line: id });
+    setChoices(null);
+    setFindMsg(null);
+    setJustAt(via === 'location' && station !== undefined ? station : null);
+    track('line_picked', { line: id, via });
+    if (via === 'location') auto.enable();
+  }
+
+  async function findMyLine() {
+    setFinding(true);
+    setFindMsg(null);
+    setChoices(null);
+    const r = await locateOnce();
+    setFinding(false);
+    if (!r.ok) {
+      setFindMsg(
+        r.reason === 'denied'
+          ? 'Location is blocked for this site. Pick your line below.'
+          : r.reason === 'timeout'
+            ? 'Could not get your location in time. Pick your line below.'
+            : 'Location is not available on this device. Pick your line below.',
+      );
+      return;
+    }
+    const hits = nearestAcrossLines(r.lat, r.lng);
+    if (hits.length === 0) setFindMsg('No metro station nearby. Pick your line below.');
+    else if (hits.length === 1) pick(hits[0].lineId, 'location', hits[0].station);
+    else setChoices(hits);
   }
 
   function skip() {
@@ -92,30 +121,40 @@ export default function Home() {
 
   if (!ready) return <Screen>{null}</Screen>;
 
-  if (!adult) {
-    return (
-      <Screen title="Metro Meet">
-        <p className={s.lead}>Play a quick game with someone on your metro ride.</p>
-        <Card>
-          <p className={s.notice}>We use one cookie to remember this device. No name, no number.</p>
-        </Card>
-        <BottomBar>
-          <Button
-            onClick={() => {
-              setAdult(true);
-              setAdultState(true);
-            }}
-          >
-            I am 18 or older
-          </Button>
-        </BottomBar>
-      </Screen>
-    );
-  }
-
   if ((!line && !skipped) || picking) {
+    const firstScreen = !line;
+    const choiceName = choices ? findLine(choices[0].lineId)?.stations[choices[0].station] : null;
     return (
-      <Screen title="Which line are you on?">
+      <Screen title={firstScreen ? 'Metro Meet' : 'Which line are you on?'} tagline={firstScreen ? "Don't be a stranger" : undefined}>
+        {firstScreen && <h2 className={s.ask}>Which line are you on?</h2>}
+        <div className={s.find}>
+          <Button onClick={findMyLine} disabled={finding}>
+            {finding ? 'Finding your station' : 'Find my line'}
+          </Button>
+          <p className={s.note}>Uses your location once to find the nearest station. It stays on this phone.</p>
+          {findMsg && (
+            <p className={s.note} role="status">
+              {findMsg}
+            </p>
+          )}
+          {choices && (
+            <div className={s.choices}>
+              <h2 className={s.ask}>You are at {choiceName}. Which line?</h2>
+              <ul className={s.lines}>
+                {choices.map((h) => {
+                  const l = findLine(h.lineId)!;
+                  return (
+                    <li key={h.lineId}>
+                      <button type="button" className={s.lineBtn} onClick={() => pick(h.lineId, 'location', h.station)} aria-label={l.name}>
+                        <LineBadge line={l} />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+        </div>
         <ul className={s.lines}>
           {LINES.map((l) => (
             <li key={l.id}>
@@ -151,14 +190,14 @@ export default function Home() {
   }
   if (new Date().getMonth() === 11) tickerLines.push('Christmas packs are in the games');
 
-  const hereName = line && current !== undefined ? line.stations[current] : null;
+  const hereName = line && (current !== undefined || justAt !== null) ? line.stations[current ?? justAt!] : null;
   let geoNote: string | null = null;
   if (auto.status === 'denied') geoNote = 'Location is blocked for this site. Allow it in your browser settings.';
   else if (auto.status === 'unavailable') geoNote = 'Location is not available on this device.';
   else if (following && auto.station === null) geoNote = 'Not near a station on this line';
 
   return (
-    <Screen title="Metro Meet">
+    <Screen title="Metro Meet" tagline="Don't be a stranger">
       <DisplayPanel label={line ? `${line.name} route` : 'Metro Meet board'}>
         <div className={s.hero}>
           <LedText size="md">{line ? line.name : 'Metro Meet'}</LedText>

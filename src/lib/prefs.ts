@@ -63,8 +63,16 @@ export function setStation(index: number | null): void {
   const line = getLine();
   write(STATION, index === null || !line ? null : `${line}:${index}`);
 }
+/** The 18+ gate was removed from the UI, so this is always true. */
 export function isAdult(): boolean {
-  return typeof window !== 'undefined' && read(ADULT) === '1';
+  return true;
+}
+const SEEN = 'mm_seen';
+export function isFirstVisit(): boolean {
+  return typeof window === 'undefined' ? false : read(SEEN) !== '1';
+}
+export function markSeen(): void {
+  write(SEEN, '1');
 }
 export function setAdult(yes: boolean): void {
   write(ADULT, yes ? '1' : null);
