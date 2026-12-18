@@ -43,6 +43,7 @@
 }
 .change {
   display: flex;
+  flex-wrap: wrap;
 }
 
 

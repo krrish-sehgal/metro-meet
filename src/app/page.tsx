@@ -3,12 +3,12 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/Button';
 import { BottomBar } from '@/components/BottomBar';
-import { Mascot } from '@/components/Mascot';
 import { ModePicker, type PlayMode } from '@/components/ModePicker';
 import { DisplayPanel } from '@/components/DisplayPanel';
 import { LedCount } from '@/components/LedCount';
 import { LedText } from '@/components/LedText';
-import { LedTicker } from '@/components/LedTicker';
+import { Intro } from '@/components/Intro';
+import { MascotSays } from '@/components/MascotSays';
 import { LineBadge } from '@/components/LineBadge';
 import { RouteStrip } from '@/components/RouteStrip';
 import { SoundToggle } from '@/components/SoundToggle';
@@ -23,10 +23,8 @@ import {
   getMode,
   getStation,
   isFirstVisit,
-  isLineSkipped,
   markSeen,
   setLine,
-  setLineSkipped,
   setMode as saveMode,
   setStation,
 } from '@/lib/prefs';
@@ -39,8 +37,8 @@ export default function Home() {
   const [choices, setChoices] = useState<LineHit[] | null>(null);
   const [justAt, setJustAt] = useState<number | null>(null);
   const [lineId, setLineId] = useState<LineId | null>(null);
-  const [picking, setPicking] = useState(false);
-  const [skipped, setSkipped] = useState(false);
+  const [view, setView] = useState<'intro' | 'home' | 'pick'>('home');
+  const [firstVisit, setFirstVisit] = useState(false);
   const [mode, setModeState] = useState<PlayMode>('host');
   const [manual, setManual] = useState<number | null>(null);
 
@@ -48,7 +46,8 @@ export default function Home() {
     const first = isFirstVisit();
     const l = getLine();
     setLineId(l);
-    setSkipped(isLineSkipped());
+    setFirstVisit(first);
+    if (first) setView('intro');
     setModeState(getMode());
     setManual(getStation());
     applyLineTheme(l);
@@ -57,7 +56,6 @@ export default function Home() {
       first_visit: first,
       referrer: document.referrer ? new URL(document.referrer).hostname : '',
     });
-    markSeen();
   }, []);
 
   const line = findLine(lineId);
@@ -69,10 +67,9 @@ export default function Home() {
   function pick(id: LineId, via: 'location' | 'manual' = 'manual', station?: number) {
     setLine(id);
     setLineId(id);
-    setSkipped(false);
     setManual(station ?? null);
     setStation(station ?? null);
-    setPicking(false);
+    setView('home');
     setChoices(null);
     setFindMsg(null);
     setJustAt(via === 'location' && station !== undefined ? station : null);
@@ -89,25 +86,22 @@ export default function Home() {
     if (!r.ok) {
       setFindMsg(
         r.reason === 'denied'
-          ? 'Location is blocked for this site. Pick your line below.'
-          : r.reason === 'timeout'
-            ? 'Could not get your location in time. Pick your line below.'
-            : 'Location is not available on this device. Pick your line below.',
+          ? 'Location is off for this site. Pick your line instead.'
+          : 'Could not get your location. Pick your line instead.',
       );
       return;
     }
     const hits = nearestAcrossLines(r.lat, r.lng);
-    if (hits.length === 0) setFindMsg('No metro station nearby. Pick your line below.');
+    if (hits.length === 0) setFindMsg('No metro station nearby. Pick your line instead.');
     else if (hits.length === 1) pick(hits[0].lineId, 'location', hits[0].station);
     else setChoices(hits);
   }
 
-  function skip() {
-    setLineSkipped(true);
-    setLineId(null);
-    setSkipped(true);
-    setPicking(false);
-    applyLineTheme(null);
+  function enter() {
+    markSeen();
+    setFirstVisit(false);
+    setView('home');
+    if (!getLine()) void findMyLine();
   }
 
   function changeMode(m: PlayMode) {
@@ -122,44 +116,15 @@ export default function Home() {
 
   if (!ready) return <Screen>{null}</Screen>;
 
-  if ((!line && !skipped) || picking) {
-    const firstScreen = !line;
-    const choiceName = choices ? findLine(choices[0].lineId)?.stations[choices[0].station] : null;
+  if (view === 'intro') return <Intro onEnter={enter} />;
+
+  if (view === 'pick') {
     return (
       <Screen
-        title={firstScreen ? 'Metro Meet' : 'Which line are you on?'}
-        tagline={firstScreen ? "Don't be a stranger" : undefined}
+        title="Which line are you on?"
+        back={{ label: 'Back', onClick: () => setView('home') }}
         right={<SoundToggle />}
       >
-        {firstScreen && <h2 className={s.ask}>Which line are you on?</h2>}
-        <div className={s.find}>
-          <Button onClick={findMyLine} disabled={finding}>
-            {finding ? 'Finding your station' : 'Find my line'}
-          </Button>
-          <p className={s.note}>Uses your location once to find the nearest station. It stays on this phone.</p>
-          {findMsg && (
-            <p className={s.note} role="status">
-              {findMsg}
-            </p>
-          )}
-          {choices && (
-            <div className={s.choices}>
-              <h2 className={s.ask}>You are at {choiceName}. Which line?</h2>
-              <ul className={s.lines}>
-                {choices.map((h) => {
-                  const l = findLine(h.lineId)!;
-                  return (
-                    <li key={h.lineId}>
-                      <button type="button" className={s.lineBtn} onClick={() => pick(h.lineId, 'location', h.station)} aria-label={l.name}>
-                        <LineBadge line={l} />
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          )}
-        </div>
         <ul className={s.lines}>
           {LINES.map((l) => (
             <li key={l.id}>
@@ -169,17 +134,6 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <BottomBar>
-          {line ? (
-            <Button variant="quiet" onClick={() => setPicking(false)}>
-              Keep {line.name}
-            </Button>
-          ) : (
-            <Button variant="quiet" onClick={skip}>
-              Skip for now
-            </Button>
-          )}
-        </BottomBar>
       </Screen>
     );
   }
@@ -187,13 +141,14 @@ export default function Home() {
   const effectiveMode: PlayMode = !line && mode === 'line' ? 'host' : mode;
   const href = { host: '/host', line: '/line', solo: '/solo' }[effectiveMode];
 
-  let tickerLines = ['Are you on Metro Meet?', 'Pick a line to see who is around'];
-  if (line) {
-    const first = line.stations[0];
-    const last = line.stations[line.stations.length - 1];
-    tickerLines = [`${first} to ${last}`, `${line.stations.length} stations`, 'Are you on Metro Meet?'];
-  }
-  if (new Date().getMonth() === 11) tickerLines.push('Christmas packs are in the games');
+  const lineLc = line ? line.name.toLowerCase() : '';
+  let says: string;
+  if (finding) says = 'finding your station...';
+  else if (!line) says = "tell me your line and i'll show you who's around.";
+  else if (!presence.configured) says = `you're on the ${lineLc}. the person next to you is one question away.`;
+  else if (presence.total >= 3) says = `hey, ${presence.total} people are on the ${lineLc} right now. play a game and have a chat.`;
+  else if (presence.total === 2) says = `hey, 1 other person is on the ${lineLc} right now. play a game and have a chat.`;
+  else says = `you're the first one on the ${lineLc}. the person next to you counts too.`;
 
   const hereName = line && (current !== undefined || justAt !== null) ? line.stations[current ?? justAt!] : null;
   let geoNote: string | null = null;
@@ -208,7 +163,7 @@ export default function Home() {
       <DisplayPanel label={line ? `${line.name} route` : 'Metro Meet board'}>
         <div className={s.hero}>
           <LedText size="md">{line ? line.name : 'Metro Meet'}</LedText>
-          <Mascot size={44} />
+          <MascotSays>{says}</MascotSays>
           {line && (
             <RouteStrip
               line={line}
@@ -219,18 +174,45 @@ export default function Home() {
             />
           )}
           {hereName && <LedText size="sm">You are at {hereName}</LedText>}
-          {line && presence.configured ? (
+          {line && presence.configured && (
             <LedCount value={presence.total} caption={`on ${line.name} right now`} />
-          ) : (
-            <LedTicker lines={tickerLines} />
           )}
         </div>
       </DisplayPanel>
       <div className={s.change}>
-        <Button variant="quiet" full={false} onClick={() => setPicking(true)}>
+        {!line && (
+          <Button variant="quiet" full={false} onClick={findMyLine} disabled={finding}>
+            Find my line
+          </Button>
+        )}
+        <Button variant="quiet" full={false} onClick={() => setView('pick')}>
           {line ? 'Change line' : 'Pick a line'}
         </Button>
       </div>
+      {!line && findMsg && (
+        <p className={s.note} role="status">
+          {findMsg}
+        </p>
+      )}
+      {choices && (
+        <div className={s.choices}>
+          <h2 className={s.ask}>
+            You are at {findLine(choices[0].lineId)?.stations[choices[0].station]}. Which line?
+          </h2>
+          <ul className={s.lines}>
+            {choices.map((h) => {
+              const l = findLine(h.lineId)!;
+              return (
+                <li key={h.lineId}>
+                  <button type="button" className={s.lineBtn} onClick={() => pick(h.lineId, 'location', h.station)} aria-label={l.name}>
+                    <LineBadge line={l} />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
       {line && auto.supported && (
         <div className={s.follow}>
           <button
@@ -258,6 +240,9 @@ export default function Home() {
         <Button href={href}>Play</Button>
         <Button variant="quiet" href="/join">
           Have a code? Join a game
+        </Button>
+        <Button variant="quiet" onClick={() => setView('intro')}>
+          What is this?
         </Button>
       </BottomBar>
       </div>

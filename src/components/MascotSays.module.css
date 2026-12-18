@@ -1,0 +1,45 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+.mascot {
+  flex: none;
+  width: 44px;
+}
+.bubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3);
+  border: 2px solid var(--led);
+  border-radius: var(--r-panel);
+  background: var(--glass);
+  color: var(--led);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: var(--fs-15);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+/* tail pointing left at the mascot: outer border triangle plus inner fill triangle */
+.bubble::before,
+.bubble::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: solid transparent;
+}
+.bubble::before {
+  right: 100%;
+  border-width: 8px 9px 8px 0;
+  border-right-color: var(--led);
+}
+.bubble::after {
+  right: calc(100% - 2px);
+  border-width: 6px 7px 6px 0;
+  border-right-color: var(--glass);
+}
