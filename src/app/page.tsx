@@ -5,7 +5,7 @@ import { Button } from '@/components/Button';
 import { BottomBar } from '@/components/BottomBar';
 import { ModePicker, type PlayMode } from '@/components/ModePicker';
 import { DisplayPanel } from '@/components/DisplayPanel';
-import { LedCount } from '@/components/LedCount';
+import { LedCount, shownCount } from '@/components/LedCount';
 import { LedText } from '@/components/LedText';
 import { Intro } from '@/components/Intro';
 import { MascotSays } from '@/components/MascotSays';
@@ -141,14 +141,9 @@ export default function Home() {
   const effectiveMode: PlayMode = !line && mode === 'line' ? 'host' : mode;
   const href = { host: '/host', line: '/line', solo: '/solo' }[effectiveMode];
 
-  const lineLc = line ? line.name.toLowerCase() : '';
-  let says: string;
-  if (finding) says = 'finding your station...';
-  else if (!line) says = "tell me your line and i'll show you who's around.";
-  else if (!presence.configured) says = `you're on the ${lineLc}. the person next to you is one question away.`;
-  else if (presence.total >= 3) says = `hey, ${presence.total} people are on the ${lineLc} right now. play a game and have a chat.`;
-  else if (presence.total === 2) says = `hey, 1 other person is on the ${lineLc} right now. play a game and have a chat.`;
-  else says = `you're the first one on the ${lineLc}. the person next to you counts too.`;
+  // The mascot only speaks when someone else is at the same station as you.
+  const sameStation = line && current !== undefined && (presence.byStation[current] ?? 0) >= 2;
+  const says = sameStation ? 'same station alert! someone on metro meet is right here. go say hi.' : null;
 
   const hereName = line && (current !== undefined || justAt !== null) ? line.stations[current ?? justAt!] : null;
   let geoNote: string | null = null;
@@ -164,6 +159,7 @@ export default function Home() {
         <div className={s.hero}>
           <LedText size="md">{line ? line.name : 'Metro Meet'}</LedText>
           <MascotSays>{says}</MascotSays>
+          {finding && <LedText size="sm">Finding your station...</LedText>}
           {line && (
             <RouteStrip
               line={line}
@@ -175,7 +171,7 @@ export default function Home() {
           )}
           {hereName && <LedText size="sm">You are at {hereName}</LedText>}
           {line && presence.configured && (
-            <LedCount value={presence.total} caption={`on ${line.name} right now`} />
+            <LedCount value={shownCount(presence.total)} caption={`people on ${line.name} right now`} />
           )}
         </div>
       </DisplayPanel>

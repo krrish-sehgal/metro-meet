@@ -7,7 +7,7 @@ import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { ChoiceGrid } from '@/components/ChoiceGrid';
 import { DisplayPanel } from '@/components/DisplayPanel';
-import { LedCount } from '@/components/LedCount';
+import { LedCount, shownCount } from '@/components/LedCount';
 import { LineBadge } from '@/components/LineBadge';
 import { RouteStrip } from '@/components/RouteStrip';
 import { Screen } from '@/components/Screen';
@@ -68,7 +68,7 @@ export function LineLive({ line, vid }: { line: Line; vid: string }) {
       <DisplayPanel label={`${line.name} live`} className={styles.hero}>
         <RouteStrip line={line} byStation={s.byStation} current={myStation} onPick={(i) => { if (!auto) pickStation(i); }} />
         <div className={styles.counts}>
-          <LedCount value={s.total} caption={`on ${line.name}`} />
+          <LedCount value={shownCount(s.total)} caption={`people on ${line.name}`} />
           <LedCount value={s.upCount} caption="up for a game" />
         </div>
       </DisplayPanel>
